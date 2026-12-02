@@ -281,6 +281,10 @@ class Judgement:
         return out + [f"Judge fix: {f}" for f in self.fix_instructions]
 
 
+# The review's reasons + fix list ran past 4000 on 2026-12-02.
+JUDGE_MAX_TOKENS = 8000
+
+
 def judge(edition: dict[str, Any], ctx: dict[str, Any], recent: list[dict] | None = None, *,
           client: Any = None, model: str = JUDGE_MODEL) -> Judgement:
     content = ("## The week's context\n\n" + render_context(ctx, recent or [])
@@ -288,7 +292,7 @@ def judge(edition: dict[str, Any], ctx: dict[str, Any], recent: list[dict] | Non
                + "\n\nReview it and submit with submit_review.")
     data, usage = call_tool(
         client or default_client(), model=model, system=JUDGE_PROMPT.read_text(),
-        messages=[{"role": "user", "content": content}], tool=REVIEW_TOOL, max_tokens=4000,
+        messages=[{"role": "user", "content": content}], tool=REVIEW_TOOL, max_tokens=JUDGE_MAX_TOKENS,
         effort=JUDGE_EFFORT, analyzer=ANALYZER, tables_read=["main_marts.brief_context_7d"],
     )
     return Judgement(scores={k: int(data[k]["score"]) for k in THRESHOLDS},

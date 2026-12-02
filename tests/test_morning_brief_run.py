@@ -175,3 +175,28 @@ def test_no_new_revision_after_the_deadline():
                      deadline_s=480, clock=lambda: next(clock))
     assert res["status"] == "needs_review" and res["revisions"] == 0
     assert res["stopped_early"] == "deadline"
+
+
+def test_a_failed_revision_keeps_the_best_draft():
+    """2026-12-02: the judge hit max_tokens grading revision 1 and the whole brief died,
+    so nothing printed. A revision that errors must fall back to the draft already graded."""
+    class Flaky(FakeClient):
+        def _create(self, **kw):
+            if kw["tools"][0]["name"] == "submit_review" and not self.scores:
+                raise RuntimeError("submit_review hit max_tokens (4000); raise the limit.")
+            return super()._create(**kw)
+
+    client = Flaky([CLEAN, CLEAN], [FLAT])
+    res = loop(client)
+    assert res["status"] == "needs_review" and res["revisions"] == 0
+    assert res["stopped_early"] == "error"
+    assert res["edition"] == CLEAN
+
+
+def test_a_failed_first_draft_still_raises():
+    class Broken(FakeClient):
+        def _create(self, **kw):
+            raise RuntimeError("API down")
+
+    with pytest.raises(RuntimeError, match="API down"):
+        loop(Broken([], []))
