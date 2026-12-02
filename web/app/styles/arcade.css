@@ -1,4 +1,4 @@
-/* ── Arcade (the default style, dark only) ─────────────────────────────────────────────────────────
+/* ── Arcade (dark only) ─────────────────────────────────────────────────────────
    80s cabinet: neon on near-black, Press Start 2P for headings/labels only (body and numbers stay Plex),
    square corners, chunky borders with hard offset shadows, segmented "HP" bars, optional static scanlines.
    Every rule is scoped to html[data-style="arcade"]; Logbook's CSS (globals.css) is untouched.

@@ -1,11 +1,12 @@
 // Run: node --test web/lib/style.test.ts   (Node 24 strips the types)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { resolveStyle, resolveTheme, landingFor, hasLightMode } from "./style.ts";
+import { resolveStyle, resolveTheme, landingFor, hasLightMode, themeColorFor } from "./style.ts";
 
-test("unknown or missing saved style falls back to arcade", () => {
-  assert.equal(resolveStyle(null), "arcade");
-  assert.equal(resolveStyle("bogus"), "arcade");
+test("unknown or missing saved style falls back to brutalist (the default since 2026-12-02)", () => {
+  assert.equal(resolveStyle(null), "brutalist");
+  assert.equal(resolveStyle("bogus"), "brutalist");
+  assert.equal(resolveStyle("arcade"), "arcade");
   assert.equal(resolveStyle("logbook"), "logbook");
   assert.equal(resolveStyle("brutalist"), "brutalist");
 });
@@ -19,9 +20,12 @@ test("a saved light choice comes back when leaving arcade", () => {
   assert.equal(resolveTheme("logbook", "light", true), "light");
 });
 
-test("with nothing saved, two-mode styles follow the OS", () => {
+test("with nothing saved, Brutalist starts on light paper and Logbook follows the OS", () => {
   assert.equal(resolveTheme("brutalist", null, false), "light");
-  assert.equal(resolveTheme("brutalist", null, true), "dark");
+  assert.equal(resolveTheme("brutalist", null, true), "light");
+  assert.equal(resolveTheme("brutalist", "dark", false), "dark");
+  assert.equal(resolveTheme("logbook", null, true), "dark");
+  assert.equal(resolveTheme("logbook", null, false), "light");
 });
 
 test("the owner cookie sends / to /week, anything else to /welcome", () => {
@@ -40,12 +44,22 @@ test("the pre-paint script makes the same choices as resolveStyle/resolveTheme",
       for (const os of [false, true]) {
         const store: Record<string, string | null> = { "ons-style": s, "ons-theme": t };
         const ds: Record<string, string> = {};
+        const meta = { content: "" };
         runInNewContext(STYLE_INIT, {
-          document: { documentElement: { dataset: ds } },
+          document: { documentElement: { dataset: ds }, querySelector: () => meta },
           localStorage: { getItem: (k: string) => store[k] ?? null },
           matchMedia: () => ({ matches: os }),
         });
         const style = resolveStyle(s);
-        assert.deepEqual([ds.style, ds.theme], [style, resolveTheme(style, t, os)], `${s}/${t}/${os}`);
+        const theme = resolveTheme(style, t, os);
+        assert.deepEqual([ds.style, ds.theme, meta.content], [style, theme, themeColorFor(style, theme)], `${s}/${t}/${os}`);
       }
+});
+
+test("the phone browser bar takes each style's frame colour", () => {
+  assert.equal(themeColorFor("arcade", "dark"), "#0b0b1a");
+  assert.equal(themeColorFor("brutalist", "light"), "#f1efe9");
+  assert.equal(themeColorFor("brutalist", "dark"), "#000000");
+  assert.equal(themeColorFor("logbook", "light"), "#edf1ee");
+  assert.equal(themeColorFor("logbook", "dark"), "#0f1210");
 });

@@ -71,7 +71,6 @@ export default function Welcome() {
           <div className="wl-ctas">
             <Link className="wl-btn p" href="/week">Take the tour <span className="wl-g" aria-hidden="true">▸</span></Link>
             <a className="wl-btn s" href={GITHUB} target="_blank" rel="noreferrer"><span className="wl-g" aria-hidden="true">★</span> GitHub</a>
-            <span className="wl-press" aria-hidden="true">PRESS START</span>
           </div>
           <pre className="wl-term" aria-label="Example status output">{`$ ons status
 ✓ 46 steps ok   ⏭ 8 skipped   ✗ 2 failed
