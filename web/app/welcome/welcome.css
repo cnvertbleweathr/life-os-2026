@@ -1,5 +1,5 @@
 /* ── Welcome page (app/welcome/page.tsx). Base = Logbook; Arcade = launch keynote; Brutalist = release notes.
-   Colours are tokens only. The one animated element is the Arcade "PRESS START" blink, off under reduced motion. */
+   Colours are tokens only. No looping motion. */
 
 .wl { min-height: 100vh; background: var(--frame); color: var(--ink); font-family: var(--font-body); }
 .wl main { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
@@ -22,7 +22,6 @@
 .wl-title span { color: var(--hue); }
 .wl-lede { font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 56ch; margin: 0 0 28px; text-wrap: pretty; }
 .wl-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.wl-press { display: none; }
 .wl-term { margin: 36px 0 0; max-width: 560px; padding: 16px 18px; border-radius: 8px; background: var(--raised); border: 1px solid var(--border); font: 13px/21px var(--font-mono); color: var(--ink-2); white-space: pre-wrap; overflow-x: auto; }
 .wl-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; }
 .wl-specs > div { display: flex; flex-direction: column-reverse; gap: 4px; border-top: 1px solid var(--border); padding-top: 12px; }
@@ -78,8 +77,6 @@ html[data-style="arcade"] .wl-btn { font: 400 11px/1 var(--font-display); text-t
 html[data-style="arcade"] .wl-btn.p { box-shadow: 4px 4px 0 var(--arc-cyan); }
 html[data-style="arcade"] .wl-btn.s { border-width: 2px; }
 html[data-style="arcade"] .wl-btn:active { transform: translate(4px, 4px); box-shadow: none; }
-html[data-style="arcade"] .wl-press { display: inline; margin-left: 8px; font: 400 11px/1 var(--font-display); color: var(--arc-magenta); animation: wl-blink 1s steps(1) infinite; }
-@keyframes wl-blink { 50% { opacity: 0; } }
 html[data-style="arcade"] .wl-term { border: 3px solid var(--arc-cyan); background: var(--sheet); color: var(--arc-yellow); box-shadow: 6px 6px 0 var(--arc-magenta); }
 html[data-style="arcade"] .wl-specs dd { color: var(--arc-yellow); }
 html[data-style="arcade"] .wl-specs dt { font: 400 9px/14px var(--font-display); text-transform: uppercase; letter-spacing: .5px; }
@@ -118,7 +115,4 @@ html[data-style="brutalist"] .wl-pipe li:last-child { background: var(--brut-acc
   html[data-style="brutalist"] .wl-h2 { font-size: 32px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-style="arcade"] .wl-press { animation: none; }
-}
 .wl-g { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 1.15em; margin: 0 2px; }

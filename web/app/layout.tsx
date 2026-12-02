@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import "./globals.css";
 import "./styles/arcade.css";
 import "./styles/brutalist.css";
@@ -9,12 +9,6 @@ export const metadata: Metadata = {
   description: "Personal life-tracking dashboard and CFB analytics engine",
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#edf1ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1210" },
-  ],
-};
 
 
 export default function RootLayout({
@@ -25,6 +19,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* The phone browser bar: STYLE_INIT (and the switches) set it to the active style's frame colour */}
+        <meta name="theme-color" content="#f1efe9" />
         <script dangerouslySetInnerHTML={{ __html: STYLE_INIT }} />
       </head>
       <body className="bg-frame text-ink font-sans antialiased">{children}</body>

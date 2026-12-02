@@ -159,9 +159,11 @@ components:
 
 ONS has three site-wide styles, picked from the style switch in the top bar (and on the Welcome page). The choice is saved per browser in `ons-style`.
 
-- **Arcade (the default):** an 80s cabinet. Neon on near-black (cyan `#05d9e8` = today/selection/focus, magenta `#ff2a6d` shadows, yellow `#f9f871` titles), Press Start 2P for page titles, card heads, labels and chips only, square corners, 3px borders with hard offset shadows, segmented "HP" progress bars, and optional static CRT scanlines (`ons-scanlines`). **Dark only**: the theme button hides and T does nothing.
-- **Brutalist ("release notes"):** paper `#f1efe9` and ink, one hot accent, oversized uppercase Space Grotesk titles, 3px rules, hard shadows, square corners. Light by default, with an inverted dark mode (black with acid green `#b6ff3b`).
+- **Arcade:** an 80s cabinet. Neon on near-black (cyan `#05d9e8` = today/selection/focus, magenta `#ff2a6d` shadows, yellow `#f9f871` titles), Press Start 2P for page titles, card heads, labels and chips only, square corners, 3px borders with hard offset shadows, segmented "HP" progress bars, and optional static CRT scanlines (`ons-scanlines`). **Dark only**: the theme button hides and T does nothing.
+- **Brutalist ("release notes", the default; the owner switched it from Arcade on 2026-12-02):** paper `#f1efe9` and ink, one hot accent, oversized uppercase Space Grotesk titles, 3px rules, hard shadows, square corners. Light by default, with an inverted dark mode (black with acid green `#b6ff3b`).
 - **Logbook Color:** the system described below, unchanged. Light and dark.
+
+The phone browser bar (`<meta name="theme-color">`) follows each style/theme's frame colour (`themeColorFor` in `web/lib/style.ts`).
 
 How it's built: `<html data-style>` is set before first paint (`STYLE_INIT` in `web/lib/style.ts`, with its rules pinned by `web/lib/style.test.ts`). Each extra style lives in `web/app/styles/<style>.css`, and every rule there is scoped to `html[data-style="<style>"]`. Those files re-point the colour tokens and `--font-body` / `--font-mono` / `--font-display`. Logbook's rules in `globals.css` are the base. Numbers and tables stay in Plex Mono in every style.
 

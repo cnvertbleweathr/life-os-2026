@@ -15,8 +15,8 @@
 ## Design work (web/)
 
 ONS has **three site styles**. The owner chose them on 2026-12-02:
-- **Arcade** (the default, dark only);
-- **Brutalist**;
+- **Brutalist** (the default since 2026-12-02);
+- **Arcade** (dark only);
 - **Logbook Color**, the November 2026 system with the week as the unit, a tinted L-frame around a white sheet, area colours, IBM Plex, light/dark themes and pixel title scenes.
 
 `DESIGN.md` → Site Styles describes how they work, and the rest of `DESIGN.md` is Logbook Color in full. A visitor without the `ons-owner` cookie lands on the Welcome page (`web/app/welcome/`); the owner lands on This Week (`/week`). No skill may replace these styles on its own initiative.

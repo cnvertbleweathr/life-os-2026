@@ -5,7 +5,7 @@
 // Press T anywhere outside a text field to toggle. Hidden (CSS) and inert in Arcade, which is dark only.
 
 import { useEffect, useState } from "react";
-import { hasLightMode, resolveStyle } from "@/lib/style";
+import { hasLightMode, resolveStyle, syncThemeColor } from "@/lib/style";
 
 export const THEME_KEY = "ons-theme";
 type Theme = "light" | "dark";
@@ -29,6 +29,7 @@ export function ThemeToggle() {
   function flip() {
     const next: Theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
+    syncThemeColor();
     try { localStorage.setItem(THEME_KEY, next); } catch {}
     setTheme(next);
   }
