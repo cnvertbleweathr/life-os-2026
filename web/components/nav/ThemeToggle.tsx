@@ -2,9 +2,10 @@
 
 // Light/dark switch. The initial theme is set before paint by the inline script in app/layout.tsx
 // (saved choice, else the OS setting). Switching is instant: no transition (DESIGN.md).
-// Press T anywhere outside a text field to toggle.
+// Press T anywhere outside a text field to toggle. Hidden (CSS) and inert in Arcade, which is dark only.
 
 import { useEffect, useState } from "react";
+import { hasLightMode, resolveStyle } from "@/lib/style";
 
 export const THEME_KEY = "ons-theme";
 type Theme = "light" | "dark";
@@ -18,6 +19,7 @@ export function ThemeToggle() {
       if (e.key !== "t" || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+      if (!hasLightMode(resolveStyle(document.documentElement.dataset.style ?? null))) return; // Arcade: dark only
       flip();
     };
     window.addEventListener("keydown", onKey);

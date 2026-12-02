@@ -1,0 +1,91 @@
+/* ── Arcade (the default style, dark only) ─────────────────────────────────────────────────────────
+   80s cabinet: neon on near-black, Press Start 2P for headings/labels only (body and numbers stay Plex),
+   square corners, chunky borders with hard offset shadows, segmented "HP" bars, optional static scanlines.
+   Every rule is scoped to html[data-style="arcade"]; Logbook's CSS (globals.css) is untouched.
+   The --px-* scene palette is inherited from Logbook's dark block (data-theme is always dark here). */
+
+html[data-style="arcade"] {
+  color-scheme: dark;
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --arc-cyan: #05d9e8; --arc-magenta: #ff2a6d; --arc-yellow: #f9f871;
+
+  --frame: #0b0b1a; --sheet: #11112a; --raised: #191940; --active: #23235c; --hover: #1a1a46;
+  --border: #33337a; --rule: #222250; --control: #4a4a9a; --we: #0e0e24;
+  --ink: #ececff; --ink-2: #c8c8f0; --muted: #a0a0d4; --icon: #a0a0d4;
+  --hue: var(--arc-cyan); --hue-ink: #03121a; --hue-soft: #0a2c3c; --focus-ring: rgb(5 217 232 / .3);
+  --btn-pri: var(--arc-magenta); --btn-pri-hover: #ff5a8d; --btn-pri-ink: #0b0b1a;
+  --pos: #3dff9a; --neg: #ff5a76;
+
+  --run: #0d2242;   --run-ink: #a6d4ff;   --run-mark: #3aa0ff;
+  --lift: #34250a;  --lift-ink: #ffdc94;  --lift-mark: #ffb020;
+  --read: #06302c;  --read-ink: #94f5e2;  --read-mark: #19e0c0;
+  --habit: #10300f; --habit-ink: #bcff9f; --habit-mark: #5cff3a;
+  --check: #24124a; --check-ink: #dccbff; --check-mark: #a36bff;
+  --plan: #3a0c28;  --plan-ink: #ffc2dd;  --plan-mark: #ff2a6d;
+  --edge: #3a1a04;  --edge-ink: #ffcb9e;  --edge-mark: #ff7a1a;
+  --wx: #161c38;    --wx-ink: #c8d2f4;    --wx-mark: #8a9cff;
+  --film: #320a3a;  --film-ink: #f7c8ff;  --film-mark: #e04aff;
+
+  --ok: #0f3322; --ok-ink: #a2ffcc; --risk: #3a2c08; --risk-ink: #ffe08a; --off: #3d0f1a; --off-ink: #ffb6c1; --none: #1d1d42; --none-ink: #c8c8f0;
+  --faint: #a0a0d4; --warn: #ffe08a; --series2: #a6d4ff;
+}
+
+/* Square everything, including inline radii in components. */
+html[data-style="arcade"] *, html[data-style="arcade"] *::before, html[data-style="arcade"] *::after { border-radius: 0 !important; }
+
+/* Display type: titles, card heads, labels, chips. Press Start 2P runs large: sizes are ~70% of Logbook's. */
+html[data-style="arcade"] .ons-pagehead h1 {
+  font-family: var(--font-display) !important; font-weight: 400 !important; font-size: 20px !important; line-height: 30px !important;
+  letter-spacing: 0 !important; text-transform: uppercase; color: var(--arc-yellow); text-shadow: 3px 3px 0 var(--arc-magenta);
+}
+html[data-style="arcade"] .ons-pagehead h1 span { color: var(--ink-2); text-shadow: none; }
+html[data-style="arcade"] .ons-ch h2,
+html[data-style="arcade"] .ons-tile h2,
+html[data-style="arcade"] .ons-queue-row h3,
+html[data-style="arcade"] .ons-navsec,
+html[data-style="arcade"] .ons-ticker-label,
+html[data-style="arcade"] .ons-brand-name {
+  font-family: var(--font-display) !important; font-weight: 400 !important; font-size: 10px !important; line-height: 16px !important;
+  letter-spacing: .5px; text-transform: uppercase;
+}
+html[data-style="arcade"] .ons-ch h2 { color: var(--arc-yellow); }
+html[data-style="arcade"] .ons-card.t .ons-ch h2, html[data-style="arcade"] .ons-tile.t h2 { color: var(--t-ink); }
+html[data-style="arcade"] .ons-brand-name { font-size: 12px !important; color: var(--arc-yellow) !important; text-shadow: 2px 2px 0 var(--arc-magenta); }
+html[data-style="arcade"] .ons-badge, html[data-style="arcade"] .ons-ticker-tag {
+  font-family: var(--font-display); font-size: 8px; font-weight: 400; letter-spacing: .5px; text-transform: uppercase;
+}
+
+/* Frame: the sheet is a cabinet screen with a neon bezel. */
+html[data-style="arcade"] .ons-sheet-main { border: 3px solid var(--arc-cyan); box-shadow: 0 0 0 3px var(--frame), 0 0 24px rgb(5 217 232 / .25); }
+html[data-style="arcade"] .ons-sidebar nav a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--arc-cyan); color: var(--arc-cyan) !important; }
+
+/* Cards and tiles: chunky border + hard magenta shadow. Tinted ones take their area's mark. */
+html[data-style="arcade"] .ons-card, html[data-style="arcade"] .ons-tile {
+  border: 3px solid var(--border); box-shadow: 5px 5px 0 var(--arc-magenta);
+}
+html[data-style="arcade"] .ons-card.t, html[data-style="arcade"] .ons-tile.t { border-color: var(--t-mark); }
+html[data-style="arcade"] .ons-scene { border: 3px solid var(--border); }
+
+/* Buttons: a pressable cartridge button. */
+html[data-style="arcade"] .ons-btn { border-width: 2px; box-shadow: 3px 3px 0 var(--arc-magenta); }
+html[data-style="arcade"] .ons-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+html[data-style="arcade"] .ons-btn.pri { box-shadow: 3px 3px 0 var(--arc-cyan); }
+
+/* HP bars: progress fills are cut into segments. */
+html[data-style="arcade"] .ons-bar { height: 12px; }
+html[data-style="arcade"] .ons-bar b,
+html[data-style="arcade"] .ons-score s b,
+html[data-style="arcade"] .ons-months .bar b {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+          mask-image: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+}
+html[data-style="arcade"] .ons-months .bar b {
+  -webkit-mask-image: repeating-linear-gradient(0deg, #000 0 6px, transparent 6px 8px);
+          mask-image: repeating-linear-gradient(0deg, #000 0 6px, transparent 6px 8px);
+}
+
+/* CRT scanlines: a static overlay (no motion), switchable in the style menu. Light enough to keep text ≥ 4.5:1. */
+html[data-style="arcade"][data-scanlines="on"] body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(0 0 0 / .16) 2px 3px);
+}

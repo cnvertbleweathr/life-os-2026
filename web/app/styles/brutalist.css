@@ -1,0 +1,71 @@
+/* ── Brutalist ("release notes"): light paper by default, inverted dark ────────────────────────────
+   Paper and ink, one hot accent, oversized uppercase Space Grotesk titles, 3px black rules and hard
+   shadows, square corners. Numbers stay in Plex Mono. Scoped to html[data-style="brutalist"]; the
+   dark block inherits Logbook dark's life-area and --px-* tokens (already contrast-checked). */
+
+html[data-style="brutalist"] {
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --brut-accent: #ff3b00;
+}
+html[data-style="brutalist"][data-theme="light"] {
+  --frame: #f1efe9; --sheet: #faf9f5; --raised: #e9e6dd; --active: #e0dccf; --hover: #ebe8df;
+  --border: #0a0a0a; --rule: #d6d2c6; --control: #0a0a0a; --we: #f4f2ec;
+  --ink: #0a0a0a; --ink-2: #242424; --muted: #57524a; --icon: #3a3a3a;
+  --hue: #d93200; --hue-ink: #ffffff; --hue-soft: #ffe2d6; --focus-ring: rgb(217 50 0 / .2);
+  --btn-pri: #0a0a0a; --btn-pri-hover: #333333; --btn-pri-ink: #f1efe9;
+  --pos: #0a7a2f; --neg: #c4001a;
+
+  --run: #d6e4ff;   --run-ink: #00287a;   --run-mark: #0047ff;
+  --lift: #ffe8b0;  --lift-ink: #573400;  --lift-mark: #d48f00;
+  --read: #c8f5ea;  --read-ink: #003b31;  --read-mark: #009c7d;
+  --habit: #d8f5c0; --habit-ink: #1b4600; --habit-mark: #348f00;
+  --check: #e6dcff; --check-ink: #2c0a7a; --check-mark: #6a2bff;
+  --plan: #ffd6e4;  --plan-ink: #660024;  --plan-mark: #d90049;
+  --edge: #ffdcc8;  --edge-ink: #661f00;  --edge-mark: #ff5a00;
+  --wx: #e0e6f0;    --wx-ink: #1c283d;    --wx-mark: #4a5f80;
+  --film: #fadcff;  --film-ink: #470052;  --film-mark: #b000d0;
+
+  --ok: #c8f5d6; --ok-ink: #003b16; --risk: #fff0c0; --risk-ink: #633d00; --off: #ffd6d6; --off-ink: #750010; --none: #e9e6dd; --none-ink: #333333;
+  --faint: #57524a; --warn: #8a4b0b; --series2: #0047ff;
+}
+html[data-style="brutalist"][data-theme="dark"] {
+  --brut-accent: #b6ff3b;
+  --frame: #000000; --sheet: #0a0a0a; --raised: #171717; --active: #242424; --hover: #1b1b1b;
+  --border: #f1efe9; --rule: #2c2c2c; --control: #f1efe9; --we: #111111;
+  --ink: #f1efe9; --ink-2: #d9d6cd; --muted: #a9a59b; --icon: #c9c5bb;
+  --hue: #b6ff3b; --hue-ink: #000000; --hue-soft: #1f2b08; --focus-ring: rgb(182 255 59 / .25);
+  --btn-pri: #b6ff3b; --btn-pri-hover: #cbff70; --btn-pri-ink: #000000;
+  --pos: #b6ff3b; --neg: #ff5f5f;
+}
+
+html[data-style="brutalist"] *, html[data-style="brutalist"] *::before, html[data-style="brutalist"] *::after { border-radius: 0 !important; }
+
+html[data-style="brutalist"] .ons-pagehead h1 {
+  font-family: var(--font-display) !important; font-weight: 700 !important; font-size: 44px !important; line-height: 42px !important;
+  letter-spacing: -.03em !important; text-transform: uppercase;
+}
+html[data-style="brutalist"] .ons-ch h2,
+html[data-style="brutalist"] .ons-queue-row h3 { font-weight: 700 !important; text-transform: uppercase; letter-spacing: .01em; }
+html[data-style="brutalist"] .ons-tile h2,
+html[data-style="brutalist"] .ons-navsec,
+html[data-style="brutalist"] .ons-table th,
+html[data-style="brutalist"] .ons-ticker-label {
+  font-family: var(--font-mono) !important; font-weight: 600 !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .06em;
+}
+html[data-style="brutalist"] .ons-brand-name { font-weight: 700 !important; font-size: 18px !important; letter-spacing: -.02em; }
+
+html[data-style="brutalist"] .ons-sheet-main { border: 3px solid var(--border); }
+html[data-style="brutalist"] .ons-sidebar nav a[aria-current="page"] { background: var(--ink) !important; color: var(--sheet) !important; }
+html[data-style="brutalist"] .ons-sidebar nav a[aria-current="page"] span { color: var(--brut-accent) !important; }
+
+html[data-style="brutalist"] .ons-card, html[data-style="brutalist"] .ons-tile {
+  border: 3px solid var(--border); box-shadow: 6px 6px 0 var(--brut-accent);
+}
+html[data-style="brutalist"] .ons-card.t, html[data-style="brutalist"] .ons-tile.t { border-color: var(--border); }
+html[data-style="brutalist"] .ons-scene { border: 3px solid var(--border); }
+html[data-style="brutalist"] .ons-table th { border-bottom: 3px solid var(--border); }
+
+html[data-style="brutalist"] .ons-btn { border-width: 3px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+html[data-style="brutalist"] .ons-btn:active { transform: translate(2px, 2px); }
+html[data-style="brutalist"] .ons-input, html[data-style="brutalist"] .ons-select { border-width: 2px; }

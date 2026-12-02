@@ -54,14 +54,14 @@ export function Sidebar() {
     <aside className="ons-sidebar bg-frame flex flex-col overflow-hidden">
       <Link href="/" className="flex items-center gap-[10px] px-5 no-underline text-hue" style={{ height: 48, flex: "none" }}>
         <GlobeMark size={24} stroke="currentColor" sw={1.5} />
-        <span className="font-semibold text-ink" style={{ fontSize: 15 }}>ONS</span>
+        <span className="ons-brand-name font-semibold text-ink" style={{ fontSize: 15 }}>ONS</span>
       </Link>
 
       <nav aria-label="Main" className="flex-1 overflow-y-auto ons-scroll" style={{ padding: "4px 12px 16px" }}>
         {NAV.map((item, i) => {
           if (item.kind === "section") {
             return (
-              <div key={i} className="text-muted" style={{ fontSize: 12, padding: "16px 10px 4px" }}>
+              <div key={i} className="ons-navsec text-muted" style={{ fontSize: 12, padding: "16px 10px 4px" }}>
                 {item.label}
               </div>
             );

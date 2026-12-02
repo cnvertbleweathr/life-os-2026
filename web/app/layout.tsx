@@ -4,6 +4,9 @@ import { TopBar } from "@/components/nav/TopBar";
 import { MobileNav } from "@/components/nav/MobileNav";
 import { TopTicker } from "@/components/nav/TopTicker";
 import "./globals.css";
+import "./styles/arcade.css";
+import "./styles/brutalist.css";
+import { STYLE_INIT } from "@/lib/style";
 
 export const metadata: Metadata = {
   title: "ONS — Operating Narcisystem",
@@ -17,8 +20,6 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before first paint: saved theme, else the OS setting. Keeps dark-mode users from a white flash.
-const THEME_INIT = `(function(){try{var t=localStorage.getItem('ons-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();`;
 
 export default function RootLayout({
   children,
@@ -28,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: STYLE_INIT }} />
       </head>
       <body className="ons-shell overflow-hidden bg-frame text-ink font-sans antialiased">
         <div className="ons-app">
