@@ -16,6 +16,8 @@ export const API_BASE_URL = API_BASE;
 // site is reached through Cloudflare (see api/auth.py). The key is kept in
 // this browser's localStorage only; on a 401 we ask once and retry.
 
+import { setOwnerCookie } from "@/lib/style";
+
 const TOKEN_KEY = "ons_write_token";
 
 function storedToken(): string | null {
@@ -32,6 +34,7 @@ function askForToken(): string | null {
   if (!t) return null;
   try {
     localStorage.setItem(TOKEN_KEY, t);
+    setOwnerCookie(); // `/` now opens This Week on this device (middleware.ts)
   } catch {
     /* private mode: key works for this request only */
   }

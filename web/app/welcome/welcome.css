@@ -1,0 +1,124 @@
+/* ── Welcome page (app/welcome/page.tsx). Base = Logbook; Arcade = launch keynote; Brutalist = release notes.
+   Colours are tokens only. The one animated element is the Arcade "PRESS START" blink, off under reduced motion. */
+
+.wl { min-height: 100vh; background: var(--frame); color: var(--ink); font-family: var(--font-body); }
+.wl main { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.wl-nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; max-width: 1120px; margin: 0 auto; padding: 20px 32px; }
+.wl-mark { font: 700 18px/1 var(--font-display); color: var(--ink); }
+.wl-badge { font: 500 11px/1 var(--font-mono); letter-spacing: .14em; color: var(--hue); border: 1px solid var(--hue); padding: 5px 8px; border-radius: 4px; }
+.wl-nav-end { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.wl-btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; font: 600 14px/1 var(--font-body); text-decoration: none; white-space: nowrap; transition: transform .12s ease-out, background-color .15s ease-out; }
+.wl-btn:active { transform: scale(.97); }
+.wl-btn.p { background: var(--btn-pri); color: var(--btn-pri-ink); }
+.wl-btn.p:hover { background: var(--btn-pri-hover); }
+.wl-btn.s { border: 1px solid var(--control); color: var(--ink); background: var(--sheet); }
+.wl-btn.s:hover { background: var(--raised); }
+.wl-btn:focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
+.wl-nav .wl-btn { height: 32px; font-size: 13px; }
+
+.wl-hero { padding: 72px 0 56px; }
+.wl-title { font: 700 64px/1.02 var(--font-display); letter-spacing: -.02em; margin: 0 0 20px; max-width: 14ch; }
+.wl-title span { color: var(--hue); }
+.wl-lede { font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 56ch; margin: 0 0 28px; text-wrap: pretty; }
+.wl-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.wl-press { display: none; }
+.wl-term { margin: 36px 0 0; max-width: 560px; padding: 16px 18px; border-radius: 8px; background: var(--raised); border: 1px solid var(--border); font: 13px/21px var(--font-mono); color: var(--ink-2); white-space: pre-wrap; overflow-x: auto; }
+.wl-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; }
+.wl-specs > div { display: flex; flex-direction: column-reverse; gap: 4px; border-top: 1px solid var(--border); padding-top: 12px; }
+.wl-specs dt { font-size: 13px; color: var(--muted); }
+.wl-specs dd { margin: 0; font: 600 32px/1.1 var(--font-mono); color: var(--ink); }
+
+.wl-sec { padding: 56px 0; border-top: 1px solid var(--border); }
+.wl-h2 { font: 700 28px/1.15 var(--font-display); margin: 0 0 8px; }
+.wl-sub { font-size: 16px; line-height: 25px; color: var(--muted); max-width: 64ch; margin: 0 0 24px; }
+.wl-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.wl-feature { padding: 20px; border-radius: 8px; background: var(--t); color: var(--t-ink); box-shadow: inset 3px 0 0 var(--t-mark); }
+.wl-feature h3 { font: 700 17px/1.3 var(--font-display); margin: 0 0 8px; }
+.wl-feature p { font-size: 14px; line-height: 21px; margin: 0; }
+.wl-pipe { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wl-pipe li { font: 500 14px/1 var(--font-mono); padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--sheet); }
+.wl-pipe li + li::before { content: "→"; margin: 0 10px 0 -2px; color: var(--muted); }
+.wl-pipe li:last-child { background: var(--btn-pri); color: var(--btn-pri-ink); border-color: var(--btn-pri); }
+.wl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.wl-faq { margin: 16px 0 0; }
+.wl-faq > div + div { margin-top: 18px; }
+.wl-faq dt { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+.wl-faq dd { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 23px; }
+.wl-log { list-style: none; margin: 16px 0 0; padding: 0; }
+.wl-log li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 22px; color: var(--ink-2); }
+.wl-v { display: inline-block; min-width: 88px; font: 600 12px/22px var(--font-mono); color: var(--hue); }
+.wl-cta-end { padding: 64px 0 80px; border-top: 1px solid var(--border); text-align: center; }
+.wl-cta-end .wl-ctas { justify-content: center; margin-top: 20px; }
+.wl-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; max-width: 1120px; margin: 0 auto; padding: 24px 32px 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+
+@media (max-width: 900px) {
+  .wl-features { grid-template-columns: minmax(0, 1fr); }
+  .wl-two { grid-template-columns: minmax(0, 1fr); }
+  .wl-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .wl main, .wl-nav, .wl-foot { padding-left: 16px; padding-right: 16px; }
+  .wl-hero { padding: 40px 0; }
+  .wl-title { font-size: 40px; }
+  .wl-lede { font-size: 17px; line-height: 26px; }
+  .wl-nav-end { margin-left: 0; width: 100%; }
+}
+
+/* ── Arcade: the launch keynote ─────────────────────────────────────────────── */
+html[data-style="arcade"] .wl-mark { font-size: 14px; color: var(--arc-yellow); text-shadow: 2px 2px 0 var(--arc-magenta); }
+html[data-style="arcade"] .wl-badge { border-color: var(--arc-magenta); color: var(--arc-magenta); }
+html[data-style="arcade"] .wl-title {
+  font-weight: 400; font-size: 44px; line-height: 1.3; letter-spacing: 0; text-transform: uppercase; max-width: 16ch;
+  background: linear-gradient(90deg, var(--arc-cyan), var(--arc-magenta) 60%, var(--arc-yellow));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-style="arcade"] .wl-title span { color: transparent; }
+html[data-style="arcade"] .wl-btn { font: 400 11px/1 var(--font-display); text-transform: uppercase; letter-spacing: .5px; }
+html[data-style="arcade"] .wl-btn.p { box-shadow: 4px 4px 0 var(--arc-cyan); }
+html[data-style="arcade"] .wl-btn.s { border-width: 2px; }
+html[data-style="arcade"] .wl-btn:active { transform: translate(4px, 4px); box-shadow: none; }
+html[data-style="arcade"] .wl-press { display: inline; margin-left: 8px; font: 400 11px/1 var(--font-display); color: var(--arc-magenta); animation: wl-blink 1s steps(1) infinite; }
+@keyframes wl-blink { 50% { opacity: 0; } }
+html[data-style="arcade"] .wl-term { border: 3px solid var(--arc-cyan); background: var(--sheet); color: var(--arc-yellow); box-shadow: 6px 6px 0 var(--arc-magenta); }
+html[data-style="arcade"] .wl-specs dd { color: var(--arc-yellow); }
+html[data-style="arcade"] .wl-specs dt { font: 400 9px/14px var(--font-display); text-transform: uppercase; letter-spacing: .5px; }
+html[data-style="arcade"] .wl-h2 { font-weight: 400; font-size: 20px; line-height: 1.5; text-transform: uppercase; color: var(--arc-yellow); text-shadow: 3px 3px 0 var(--arc-magenta); }
+html[data-style="arcade"] .wl-feature { border: 3px solid var(--t-mark); box-shadow: 5px 5px 0 var(--arc-magenta); }
+html[data-style="arcade"] .wl-feature h3 { font-weight: 400; font-size: 12px; line-height: 1.6; text-transform: uppercase; }
+html[data-style="arcade"] .wl-pipe li { border-width: 2px; border-color: var(--arc-cyan); }
+html[data-style="arcade"] .wl-pipe li:last-child { background: var(--arc-magenta); border-color: var(--arc-magenta); }
+html[data-style="arcade"] .wl-v { color: var(--arc-cyan); }
+@media (max-width: 600px) {
+  html[data-style="arcade"] .wl-title { font-size: 24px; }
+  html[data-style="arcade"] .wl-h2 { font-size: 15px; }
+}
+
+/* ── Brutalist: release notes ──────────────────────────────────────────────── */
+html[data-style="brutalist"] .wl-nav { border-bottom: 3px solid var(--ink); }
+html[data-style="brutalist"] .wl-badge { font-weight: 700; border-width: 2px; border-color: var(--ink); color: var(--ink); }
+html[data-style="brutalist"] .wl-title { font-size: 104px; line-height: .9; margin-bottom: 32px; letter-spacing: -.045em; text-transform: uppercase; max-width: 11ch; }
+html[data-style="brutalist"] .wl-title span { background: var(--brut-accent); color: var(--frame); padding: 0 .08em; }
+html[data-style="brutalist"][data-theme="dark"] .wl-title span { color: var(--hue-ink); }
+html[data-style="brutalist"] .wl-btn { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+html[data-style="brutalist"] .wl-btn.s { border: 3px solid var(--ink); background: transparent; }
+html[data-style="brutalist"] .wl-term { background: var(--brut-term-bg); color: var(--brut-term-ink); border: 0; box-shadow: 8px 8px 0 var(--brut-accent); font-size: 14px; }
+html[data-style="brutalist"][data-theme="dark"] .wl-term { outline: 3px solid var(--ink); }
+html[data-style="brutalist"] .wl-specs > div { border-top: 3px solid var(--ink); }
+html[data-style="brutalist"] .wl-specs dt { font: 600 11px/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+html[data-style="brutalist"] .wl-specs dd { font-size: 48px; }
+html[data-style="brutalist"] .wl-sec, html[data-style="brutalist"] .wl-cta-end, html[data-style="brutalist"] .wl-foot { border-top: 3px solid var(--ink); }
+html[data-style="brutalist"] .wl-h2 { font-size: 48px; line-height: .95; letter-spacing: -.03em; text-transform: uppercase; }
+html[data-style="brutalist"] .wl-feature { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+html[data-style="brutalist"] .wl-feature h3 { text-transform: uppercase; }
+html[data-style="brutalist"] .wl-pipe li { border: 3px solid var(--ink); font-weight: 600; }
+html[data-style="brutalist"] .wl-pipe li:last-child { background: var(--brut-accent); border-color: var(--brut-accent); color: var(--frame); }
+@media (max-width: 600px) {
+  html[data-style="brutalist"] .wl-title { font-size: 56px; }
+  html[data-style="brutalist"] .wl-h2 { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="arcade"] .wl-press { animation: none; }
+}
+.wl-g { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 1.15em; margin: 0 2px; }

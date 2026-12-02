@@ -16,7 +16,7 @@ import { OnsIcon } from "@/components/ui/icons";
 import { NAV, isActive } from "@/components/nav/Sidebar";
 
 const TABS = [
-  { href: "/",        label: "Week",     icon: "home" },
+  { href: "/week",    label: "Week",     icon: "home" },
   { href: "/habits",  label: "Habits",   icon: "habits" },
   { href: "/checkin", label: "Check-in", icon: "checkin" },
   { href: "/capture", label: "Capture",  icon: "inbox" },

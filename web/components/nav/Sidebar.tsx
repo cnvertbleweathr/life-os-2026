@@ -11,7 +11,7 @@ type NavItem =
 // Logbook Color groups (DESIGN.md → Layout). `area` colours the icon with that life area's mark.
 export const NAV: NavItem[] = [
   { kind: "section", label: "Today" },
-  { kind: "link", href: "/",        label: "This week",        icon: "home" },
+  { kind: "link", href: "/week",    label: "This week",        icon: "home" },
   { kind: "link", href: "/habits",  label: "Habits",           icon: "habits",  area: "habit" },
   { kind: "link", href: "/checkin", label: "Check-in",         icon: "checkin", area: "check" },
   { kind: "link", href: "/capture", label: "Capture",          icon: "inbox",   area: "check" },
@@ -34,7 +34,7 @@ export const NAV: NavItem[] = [
 
 /** Shared by the sidebar, top bar and phone nav so "active" means the same thing. */
 export function isActive(path: string, href: string): boolean {
-  return href === "/" ? path === "/" : path.startsWith(href);
+  return path === href || path.startsWith(href + "/");
 }
 
 /** The group and label for the current route, for the breadcrumb. */
@@ -52,7 +52,7 @@ export function Sidebar() {
 
   return (
     <aside className="ons-sidebar bg-frame flex flex-col overflow-hidden">
-      <Link href="/" className="flex items-center gap-[10px] px-5 no-underline text-hue" style={{ height: 48, flex: "none" }}>
+      <Link href="/week" className="flex items-center gap-[10px] px-5 no-underline text-hue" style={{ height: 48, flex: "none" }}>
         <GlobeMark size={24} stroke="currentColor" sw={1.5} />
         <span className="ons-brand-name font-semibold text-ink" style={{ fontSize: 15 }}>ONS</span>
       </Link>

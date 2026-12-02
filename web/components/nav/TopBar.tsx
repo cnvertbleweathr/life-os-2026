@@ -17,7 +17,7 @@ export function TopBar() {
   return (
     <header className="ons-topbar flex items-center gap-3 bg-frame" style={{ padding: "0 12px 0 8px" }}>
       {/* Brand on phones, where the sidebar is hidden */}
-      <Link href="/" className="md:hidden flex items-center gap-2 no-underline text-hue pl-2">
+      <Link href="/week" className="md:hidden flex items-center gap-2 no-underline text-hue pl-2">
         <GlobeMark size={22} stroke="currentColor" sw={1.5} />
         <span className="ons-brand-name font-semibold text-ink" style={{ fontSize: 15 }}>ONS</span>
       </Link>

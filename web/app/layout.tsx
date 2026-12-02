@@ -1,8 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Sidebar } from "@/components/nav/Sidebar";
-import { TopBar } from "@/components/nav/TopBar";
-import { MobileNav } from "@/components/nav/MobileNav";
-import { TopTicker } from "@/components/nav/TopTicker";
 import "./globals.css";
 import "./styles/arcade.css";
 import "./styles/brutalist.css";
@@ -31,17 +27,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: STYLE_INIT }} />
       </head>
-      <body className="ons-shell overflow-hidden bg-frame text-ink font-sans antialiased">
-        <div className="ons-app">
-          <Sidebar />
-          <TopBar />
-          <main className="ons-sheet-main">
-            <TopTicker />
-            <div className="flex-1 overflow-y-auto ons-scroll">{children}</div>
-          </main>
-        </div>
-        <MobileNav />
-      </body>
+      <body className="bg-frame text-ink font-sans antialiased">{children}</body>
     </html>
   );
 }
