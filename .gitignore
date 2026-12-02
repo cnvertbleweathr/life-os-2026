@@ -184,3 +184,4 @@ data/progeny/
 
 # Check-in packet: hand-maintained priorities stay private (public repo)
 checkin/priorities.md
+.superpowers/

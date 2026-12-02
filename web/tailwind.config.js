@@ -12,10 +12,10 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans:  ["IBM Plex Sans", "system-ui", "sans-serif"],
+        sans:  ["var(--font-body)"],
         // No serif in Logbook Color: `font-serif` (titles and big figures on un-migrated pages) maps to Plex Sans.
-        serif: ["IBM Plex Sans", "system-ui", "sans-serif"],
-        mono:  ["IBM Plex Mono", "ui-monospace", "monospace"],
+        serif: ["var(--font-body)"],
+        mono:  ["var(--font-mono)"],
       },
       colors: {
         // ── Logbook Color system ──

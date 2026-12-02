@@ -13,7 +13,7 @@ One primary user: the owner, Karey, reviewing their own life data and CFB bettin
 - **At the desk, mornings:** a sit-down check of the brief, habits, goals and fitness, and the CFB slate in season.
 - **On the phone, through the day and on game days:** quick Capture entries, check-ins and habit logs, plus live scores and team news from the ticker.
 
-There is a small secondary audience: friends, or someone seeing it as a portfolio piece, who are occasionally shown narcisystem.com. They see the owner's product. Nothing is designed for them, and no flow is built for a stranger's first visit.
+There is a small secondary audience: friends, or someone seeing it as a portfolio piece, who are shown narcisystem.com. Since 2026-12-02 they land on the **Welcome page** (`/welcome`, served at `/` to anyone without the `ons-owner` cookie). It is a product page in the README's voice, with two calls to action: a guest tour of the live dashboard (`/week`) and the GitHub repo. The owner's devices skip it and go straight to This Week.
 
 ## Product Purpose
 
@@ -34,7 +34,7 @@ ONS is built for exactly one person, around their own goals file (`goals/2026.ya
 
 ## Capabilities and Constraints
 
-- Life routes: Home (This week), Habits, Fitness, Reading, Goals, Check-in, Capture. Entertainment routes: Music, King Gizzard, Sports. Edge routes live under **Degenerates Corner**: College Football now, with NBA and NHL planned.
+- Life routes: This week (`/week`), Habits, Fitness, Reading, Goals, Check-in, Capture. Entertainment routes: Music, King Gizzard, Sports. Edge routes live under **Degenerates Corner**: College Football now, with NBA and NHL planned.
 - The top ticker shows the owner's scores, team news and headlines from ESPN.
 - Every surface is a working surface (dashboards, trackers, forms, slates). Briefs and reviews are the reading surfaces.
 - Daily use rules out slow or decorative interactions on high-frequency surfaces. The one owner-approved exception is the small pixel-art scene beside each page title, which can be paused and goes still under reduced motion (DESIGN.md → Pixel Scenes).
