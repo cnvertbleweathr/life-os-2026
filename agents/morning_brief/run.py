@@ -74,8 +74,16 @@ def run_loop(ctx: dict[str, Any], recent: list[dict], *, client: Any = None, jud
             log(f"  stopping: {deadline_s:.0f}s deadline passed; keeping the best attempt so far")
             break
         label = "draft" if n == 0 else f"revision {n}"
-        ed = write(ctx, feedback=feedback, previous=previous, recent=recent, client=client)
-        ev = evaluate(ed.data, ctx, recent, client=judge_client)
+        try:
+            ed = write(ctx, feedback=feedback, previous=previous, recent=recent, client=client)
+            ev = evaluate(ed.data, ctx, recent, client=judge_client)
+        except Exception as exc:
+            if best is None:
+                raise
+            # A graded draft already exists: a broken revision shouldn't cost the morning its paper.
+            stopped_early = "error"
+            log(f"  {label} errored ({exc}); keeping the best attempt so far")
+            break
         cost = round(ed.cost_usd + ev.cost_usd, 6)
         scores = ev.judgement.scores if ev.judgement else None
         attempts.append({
