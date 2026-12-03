@@ -2,11 +2,11 @@
 // <html data-style> picks the token set in globals.css; <html data-theme> picks light/dark within it.
 // No imports: middleware (edge) and node --test both load this file directly.
 
-export type Style = "arcade" | "brutalist" | "logbook";
+export type Style = "arcade" | "brutalist" | "logbook" | "jelly";
 export type Theme = "light" | "dark";
 
-export const STYLES: readonly Style[] = ["arcade", "brutalist", "logbook"];
-export const STYLE_LABELS: Record<Style, string> = { arcade: "Arcade", brutalist: "Brutal", logbook: "Logbook" };
+export const STYLES: readonly Style[] = ["arcade", "brutalist", "logbook", "jelly"];
+export const STYLE_LABELS: Record<Style, string> = { arcade: "Arcade", brutalist: "Brutal", logbook: "Logbook", jelly: "Jelly" };
 export const STYLE_KEY = "ons-style";
 export const THEME_KEY = "ons-theme";
 export const SCANLINES_KEY = "ons-scanlines";
@@ -22,7 +22,7 @@ export function hasLightMode(s: Style): boolean {
 }
 
 /** The saved choice wins (and is kept, so it returns after Arcade). With nothing saved, Brutalist starts on
- *  light paper (its signature look) and Logbook follows the OS setting. */
+ *  light paper (its signature look); Logbook and Jelly follow the OS setting. */
 export function resolveTheme(style: Style, saved: string | null, osDark: boolean): Theme {
   if (!hasLightMode(style)) return "dark";
   if (saved === "light" || saved === "dark") return saved;
@@ -35,6 +35,7 @@ const FRAME: Record<string, string> = {
   "arcade/dark": "#0b0b1a",
   "brutalist/light": "#f1efe9", "brutalist/dark": "#000000",
   "logbook/light": "#edf1ee", "logbook/dark": "#0f1210",
+  "jelly/light": "#f4f0e8", "jelly/dark": "#101010",
 };
 export function themeColorFor(style: Style, theme: Theme): string {
   return FRAME[`${style}/${theme}`] ?? FRAME["arcade/dark"];
@@ -72,4 +73,4 @@ export function applyStyle(style: Style): void {
 
 // Runs before first paint (app/layout.tsx). Mirrors resolveStyle/resolveTheme above — keep in step;
 // the rules are pinned by lib/style.test.ts.
-export const STYLE_INIT = `(function(){var d=document.documentElement,F=${JSON.stringify(FRAME)};try{var s=localStorage.getItem('${STYLE_KEY}');if(s!=='arcade'&&s!=='brutalist'&&s!=='logbook')s='brutalist';var t=localStorage.getItem('${THEME_KEY}');if(t!=='light'&&t!=='dark')t=s==='brutalist'?'light':matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(s==='arcade')t='dark';d.dataset.style=s;d.dataset.theme=t;d.dataset.scanlines=localStorage.getItem('${SCANLINES_KEY}')==='off'?'off':'on'}catch(e){d.dataset.style='brutalist';d.dataset.theme='light';d.dataset.scanlines='on'}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=F[d.dataset.style+'/'+d.dataset.theme]||F['brutalist/light']})();`;
+export const STYLE_INIT = `(function(){var d=document.documentElement,F=${JSON.stringify(FRAME)};try{var s=localStorage.getItem('${STYLE_KEY}');if(s!=='arcade'&&s!=='brutalist'&&s!=='logbook'&&s!=='jelly')s='brutalist';var t=localStorage.getItem('${THEME_KEY}');if(t!=='light'&&t!=='dark')t=s==='brutalist'?'light':matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(s==='arcade')t='dark';d.dataset.style=s;d.dataset.theme=t;d.dataset.scanlines=localStorage.getItem('${SCANLINES_KEY}')==='off'?'off':'on'}catch(e){d.dataset.style='brutalist';d.dataset.theme='light';d.dataset.scanlines='on'}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=F[d.dataset.style+'/'+d.dataset.theme]||F['brutalist/light']})();`;

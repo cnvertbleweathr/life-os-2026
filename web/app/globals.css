@@ -2,7 +2,7 @@
    tailwind.config.js maps every colour name to these variables, including the old Almanac names
    (canvas, surface, faint, green…), so existing classes follow the theme. Pages that used hex literals
    were codemodded to var(--token). Reference build: docs/design/directions/6-logbook-color/. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -721,6 +721,10 @@ html[data-style="arcade"] .ons-style-seg button, html[data-style="arcade"] .ons-
 html[data-style="arcade"] .ons-style-seg button[aria-checked="true"] { background: var(--arc-cyan); color: var(--hue-ink); }
 html[data-style="brutalist"] .ons-style-seg, html[data-style="brutalist"] .ons-scan-btn { border-width: 2px; }
 html[data-style="brutalist"] .ons-style-seg button { font-weight: 700; text-transform: uppercase; }
+html[data-style="jelly"] .ons-style-seg { border-width: 2px; box-shadow: 2px 2px 0 var(--jk-sh); }
+html[data-style="jelly"] .ons-style-seg button { font-weight: 700; }
+html[data-style="jelly"] .ons-style-seg button + button { border-left-width: 2px; }
+html[data-style="jelly"] .ons-style-seg button[aria-checked="true"] { background: var(--jk-yellow); color: var(--jk-yellow-ink); }
 @media (max-width: 767px) {
   .ons-style-switch.is-compact .ons-scan-btn { display: none; }
   .ons-style-seg button { padding: 0 7px; }

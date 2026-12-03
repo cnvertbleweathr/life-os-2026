@@ -9,6 +9,7 @@ test("unknown or missing saved style falls back to brutalist (the default since 
   assert.equal(resolveStyle("arcade"), "arcade");
   assert.equal(resolveStyle("logbook"), "logbook");
   assert.equal(resolveStyle("brutalist"), "brutalist");
+  assert.equal(resolveStyle("jelly"), "jelly");
 });
 
 test("arcade is dark only, even with a saved light choice", () => {
@@ -20,12 +21,15 @@ test("a saved light choice comes back when leaving arcade", () => {
   assert.equal(resolveTheme("logbook", "light", true), "light");
 });
 
-test("with nothing saved, Brutalist starts on light paper and Logbook follows the OS", () => {
+test("with nothing saved, Brutalist starts on light paper and Logbook and Jelly follow the OS", () => {
   assert.equal(resolveTheme("brutalist", null, false), "light");
   assert.equal(resolveTheme("brutalist", null, true), "light");
   assert.equal(resolveTheme("brutalist", "dark", false), "dark");
   assert.equal(resolveTheme("logbook", null, true), "dark");
   assert.equal(resolveTheme("logbook", null, false), "light");
+  assert.equal(resolveTheme("jelly", null, true), "dark");
+  assert.equal(resolveTheme("jelly", null, false), "light");
+  assert.equal(hasLightMode("jelly"), true);
 });
 
 test("the owner cookie sends / to /week, anything else to /welcome", () => {
@@ -39,7 +43,7 @@ test("the owner cookie sends / to /week, anything else to /welcome", () => {
 test("the pre-paint script makes the same choices as resolveStyle/resolveTheme", async () => {
   const { runInNewContext } = await import("node:vm");
   const { STYLE_INIT } = await import("./style.ts");
-  for (const s of [null, "bogus", "arcade", "brutalist", "logbook"])
+  for (const s of [null, "bogus", "arcade", "brutalist", "logbook", "jelly"])
     for (const t of [null, "light", "dark"])
       for (const os of [false, true]) {
         const store: Record<string, string | null> = { "ons-style": s, "ons-theme": t };
@@ -62,4 +66,6 @@ test("the phone browser bar takes each style's frame colour", () => {
   assert.equal(themeColorFor("brutalist", "dark"), "#000000");
   assert.equal(themeColorFor("logbook", "light"), "#edf1ee");
   assert.equal(themeColorFor("logbook", "dark"), "#0f1210");
+  assert.equal(themeColorFor("jelly", "light"), "#f4f0e8");
+  assert.equal(themeColorFor("jelly", "dark"), "#101010");
 });
