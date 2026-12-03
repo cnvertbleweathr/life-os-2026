@@ -706,25 +706,37 @@ a.ons-ticker-item:focus-visible { outline: 2px solid var(--hue); outline-offset:
 .pg-acts { list-style: disc; margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 21px; color: var(--ink-2); }
 @media (max-width: 767px) { .pg-form .two { grid-template-columns: minmax(0, 1fr); } .pg-check { grid-template-columns: 16px minmax(0, 1fr); } .pg-check > :last-child { grid-column: 2; } }
 
-/* ── Style switch (components/nav/StyleSwitch.tsx): a segmented control, styled per site style ── */
+/* ── Style switch (components/nav/StyleSwitch.tsx): a segmented control. Each option is a swatch of its own
+   style (font and colours), whatever style is active; the active one gets an inset ring and a bottom bar in
+   that swatch's accent. Swatch colours are fixed (light paper for the styles that have one). ── */
+:root {
+  --sw-arcade-bg: #0b0b1a;  --sw-arcade-ink: #05d9e8;  --sw-arcade-ring: #ff2a6d;
+  --sw-arcade-font: "Press Start 2P", ui-monospace, monospace;
+  --sw-brutal-bg: #f1efe9;  --sw-brutal-ink: #0a0a0a;  --sw-brutal-ring: #ff3b00;
+  --sw-brutal-font: "Space Grotesk", system-ui, sans-serif;
+  --sw-logbook-bg: #ffffff; --sw-logbook-ink: #141714; --sw-logbook-ring: #1f6b46;
+  --sw-logbook-font: "IBM Plex Sans", system-ui, sans-serif;
+  --sw-jelly-bg: #ffd84d;   --sw-jelly-ink: #111111;   --sw-jelly-ring: #3554f5;
+  --sw-jelly-font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
 .ons-style-switch { display: inline-flex; align-items: center; gap: 8px; }
 .ons-style-seg { display: inline-flex; height: 32px; border: 1px solid var(--control); border-radius: 6px; overflow: hidden; background: var(--sheet); }
 .ons-style-seg button { all: unset; cursor: pointer; padding: 0 10px; font: 500 12px/30px var(--font-body); color: var(--ink-2); }
 .ons-style-seg button + button { border-left: 1px solid var(--control); }
-.ons-style-seg button:hover { background: var(--raised); }
-.ons-style-seg button[aria-checked="true"] { background: var(--btn-pri); color: var(--btn-pri-ink); }
-.ons-style-seg button:focus-visible { outline: 2px solid var(--hue); outline-offset: -2px; }
+.ons-style-seg button[data-swatch="arcade"]    { --sw-ring: var(--sw-arcade-ring);  background: var(--sw-arcade-bg);  color: var(--sw-arcade-ink);  font: 400 8px/30px var(--sw-arcade-font); letter-spacing: .5px; text-transform: uppercase; }
+.ons-style-seg button[data-swatch="brutalist"] { --sw-ring: var(--sw-brutal-ring);  background: var(--sw-brutal-bg);  color: var(--sw-brutal-ink);  font: 700 12px/30px var(--sw-brutal-font); text-transform: uppercase; }
+.ons-style-seg button[data-swatch="logbook"]   { --sw-ring: var(--sw-logbook-ring); background: var(--sw-logbook-bg); color: var(--sw-logbook-ink); font: 500 12px/30px var(--sw-logbook-font); }
+.ons-style-seg button[data-swatch="jelly"]     { --sw-ring: var(--sw-jelly-ring);   background: var(--sw-jelly-bg);   color: var(--sw-jelly-ink);   font: 900 12px/30px var(--sw-jelly-font); letter-spacing: -.02em; text-transform: uppercase; }
+.ons-style-seg button:hover { box-shadow: inset 0 0 0 1px var(--sw-ring); }
+.ons-style-seg button[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--sw-ring), inset 0 -5px 0 var(--sw-ring); }
+.ons-style-seg button:focus-visible { outline: 2px solid var(--hue); outline-offset: -4px; }
 .ons-scan-btn { all: unset; cursor: pointer; height: 30px; padding: 0 8px; border: 1px solid var(--control); border-radius: 6px; font: 500 12px/30px var(--font-body); color: var(--ink-2); white-space: nowrap; }
 .ons-scan-btn:focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
 html[data-style="arcade"] .ons-style-seg { border: 2px solid var(--arc-cyan); }
-html[data-style="arcade"] .ons-style-seg button, html[data-style="arcade"] .ons-scan-btn { font-family: var(--font-display); font-size: 8px; letter-spacing: .5px; text-transform: uppercase; }
-html[data-style="arcade"] .ons-style-seg button[aria-checked="true"] { background: var(--arc-cyan); color: var(--hue-ink); }
+html[data-style="arcade"] .ons-scan-btn { font-family: var(--font-display); font-size: 8px; letter-spacing: .5px; text-transform: uppercase; }
 html[data-style="brutalist"] .ons-style-seg, html[data-style="brutalist"] .ons-scan-btn { border-width: 2px; }
-html[data-style="brutalist"] .ons-style-seg button { font-weight: 700; text-transform: uppercase; }
 html[data-style="jelly"] .ons-style-seg { border-width: 2px; box-shadow: 2px 2px 0 var(--jk-sh); }
-html[data-style="jelly"] .ons-style-seg button { font-weight: 700; }
 html[data-style="jelly"] .ons-style-seg button + button { border-left-width: 2px; }
-html[data-style="jelly"] .ons-style-seg button[aria-checked="true"] { background: var(--jk-yellow); color: var(--jk-yellow-ink); }
 @media (max-width: 767px) {
   .ons-style-switch.is-compact .ons-scan-btn { display: none; }
   .ons-style-seg button { padding: 0 7px; }
