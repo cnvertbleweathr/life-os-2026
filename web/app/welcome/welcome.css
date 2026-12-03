@@ -116,3 +116,22 @@ html[data-style="brutalist"] .wl-pipe li:last-child { background: var(--brut-acc
 }
 
 .wl-g { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 1.15em; margin: 0 2px; }
+
+/* ── Jelly ── */
+html[data-style="jelly"] .wl-nav { border-bottom: 2px solid var(--ink); }
+html[data-style="jelly"] .wl-badge { font-weight: 700; border: 2px solid var(--ink); color: var(--ink); border-radius: 999px; }
+html[data-style="jelly"] .wl-title { font-weight: 900; font-size: 96px; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; max-width: 11ch; margin-bottom: 28px; }
+html[data-style="jelly"] .wl-title span { background: var(--jk-yellow); color: var(--jk-yellow-ink); padding: 0 .08em; box-shadow: 4px 4px 0 var(--jk-sh); display: inline-block; transform: rotate(-1deg); }
+html[data-style="jelly"] .wl-btn { font-weight: 700; border: 2px solid var(--jk-sh); box-shadow: 3px 3px 0 var(--jk-sh); }
+html[data-style="jelly"] .wl-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+html[data-style="jelly"] .wl-btn.s { border-color: var(--ink); }
+html[data-style="jelly"] .wl-term { border: 2px solid var(--border); border-radius: 10px; box-shadow: 6px 6px 0 var(--jk-sh); background: var(--sheet); color: var(--ink); }
+html[data-style="jelly"] .wl-h2 { font-weight: 900; font-size: 44px; line-height: .92; letter-spacing: -.045em; text-transform: uppercase; }
+html[data-style="jelly"] .wl-feature { border: 2px solid var(--border); border-radius: 10px; box-shadow: 4px 4px 0 var(--jk-sh); }
+html[data-style="jelly"] .wl-feature h3 { font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; }
+html[data-style="jelly"] .wl-pipe li { border: 2px solid var(--border); font-weight: 600; box-shadow: 2px 2px 0 var(--jk-sh); }
+html[data-style="jelly"] .wl-pipe li:last-child { background: var(--jk-yellow); color: var(--jk-yellow-ink); border-color: var(--jk-sh); }
+@media (max-width: 767px) {
+  html[data-style="jelly"] .wl-title { font-size: 54px; }
+  html[data-style="jelly"] .wl-h2 { font-size: 30px; }
+}
