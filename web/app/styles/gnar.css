@@ -1,0 +1,80 @@
+/* ── Gnarcisystem (dark only, added 2026-12-03): thrash-metal record sleeve ─────────────────────────────────
+   Pitch black, blood red as the primary (#8a0303 for fills, #ff4d4f where red carries text), greys and light
+   maroon (#c98a8f) as accents. Pirata One blackletter for page titles, card heads, the brand and the Welcome
+   hero; body and numbers stay Plex. Square corners, 2px maroon-grey borders with hard blood shadows, and static
+   blood drips under page titles (no motion). Scoped to html[data-style="gnar"]; data-theme is always dark, so
+   the life-area marks and the --px-* scene palette come from Logbook's dark block; tile backgrounds are near-black wine. */
+
+html[data-style="gnar"] {
+  color-scheme: dark;
+  --font-display: "Pirata One", "UnifrakturCook", Georgia, serif;
+  --gn-blood: #8a0303; --gn-blood-hi: #a4161a; --gn-red: #ff4d4f; --gn-title: #e5383b;
+  --gn-maroon: #c98a8f; --gn-bone: #f2e6e6; --gn-black: #000000;
+  /* A strip of drips, used as a mask so the colour stays a token. */
+  --gn-drips: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cpath d='M0 0h120v4H0z'/%3E%3Crect x='7' y='0' width='5' height='13' rx='2.5'/%3E%3Ccircle cx='9.5' cy='14' r='3.4'/%3E%3Crect x='24' y='0' width='3' height='7' rx='1.5'/%3E%3Crect x='38' y='0' width='6' height='19' rx='3'/%3E%3Ccircle cx='41' cy='20' r='4'/%3E%3Crect x='57' y='0' width='4' height='9' rx='2'/%3E%3Ccircle cx='59' cy='10' r='2.6'/%3E%3Crect x='73' y='0' width='3' height='5' rx='1.5'/%3E%3Crect x='86' y='0' width='5' height='15' rx='2.5'/%3E%3Ccircle cx='88.5' cy='16' r='3.4'/%3E%3Crect x='104' y='0' width='4' height='10' rx='2'/%3E%3C/svg%3E");
+
+  --frame: #0a0a0a; --sheet: #121010; --raised: #1c1717; --active: #2a1414; --hover: #191313;
+  --border: #3d2a2a; --rule: #261c1c; --control: #5a3a3a; --we: #0e0c0c;
+  --ink: #ece6e6; --ink-2: #c9bcbc; --muted: #a39494; --icon: #a39494;
+  --hue: var(--gn-red); --hue-ink: #0a0a0a; --hue-soft: #2a1414; --focus-ring: rgb(255 77 79 / .3);
+  --btn-pri: var(--gn-blood); --btn-pri-hover: var(--gn-blood-hi); --btn-pri-ink: var(--gn-bone);
+  --pos: #7fbf7f; --neg: #ff6b6b;
+  --off: #3a0d0d; --off-ink: #ffb3b3; --none: #1c1717; --none-ink: #c9bcbc;
+  --faint: #a39494; --warn: #e8b86b; --series2: var(--gn-maroon);
+  /* Life-area tiles: near-black wine backgrounds with bone text; each area keeps Logbook dark's mark colour,
+     so the coloured edge still tells them apart. */
+  --gn-tint: #1a1212; --gn-tint-ink: #e6d6d6;
+  --run: var(--gn-tint); --lift: var(--gn-tint); --read: var(--gn-tint); --habit: var(--gn-tint); --check: var(--gn-tint);
+  --plan: var(--gn-tint); --edge: var(--gn-tint); --wx: var(--gn-tint); --film: var(--gn-tint);
+  --run-ink: var(--gn-tint-ink); --lift-ink: var(--gn-tint-ink); --read-ink: var(--gn-tint-ink); --habit-ink: var(--gn-tint-ink);
+  --check-ink: var(--gn-tint-ink); --plan-ink: var(--gn-tint-ink); --edge-ink: var(--gn-tint-ink); --wx-ink: var(--gn-tint-ink);
+  --film-ink: var(--gn-tint-ink);
+}
+
+/* Square everything, including inline radii in components. */
+html[data-style="gnar"] *, html[data-style="gnar"] *::before, html[data-style="gnar"] *::after { border-radius: 0 !important; }
+
+/* Type: blackletter titles in blood red, dripping. */
+html[data-style="gnar"] .ons-pagehead h1 {
+  position: relative; padding-bottom: 24px;
+  font-family: var(--font-display) !important; font-weight: 400 !important; font-size: 46px !important; line-height: 1 !important;
+  letter-spacing: .01em !important; color: var(--gn-title); text-shadow: 3px 3px 0 var(--gn-black);
+}
+html[data-style="gnar"] .ons-pagehead h1::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: min(100%, 360px); height: 26px; pointer-events: none;
+  background: var(--gn-blood); -webkit-mask: var(--gn-drips) repeat-x 0 0 / 120px 26px; mask: var(--gn-drips) repeat-x 0 0 / 120px 26px;
+}
+html[data-style="gnar"] .ons-pagehead h1 span { color: var(--ink-2); text-shadow: none; }
+html[data-style="gnar"] .ons-ch h2,
+html[data-style="gnar"] .ons-queue-row h3 {
+  font-family: var(--font-display) !important; font-weight: 400 !important; font-size: 21px !important; line-height: 1.1 !important;
+  letter-spacing: .01em; color: var(--gn-maroon);
+}
+html[data-style="gnar"] .ons-card.t .ons-ch h2, html[data-style="gnar"] .ons-tile.t h2 { color: var(--t-ink); }
+html[data-style="gnar"] .ons-tile h2,
+html[data-style="gnar"] .ons-navsec,
+html[data-style="gnar"] .ons-table th,
+html[data-style="gnar"] .ons-ticker-label {
+  font-family: var(--font-mono) !important; font-weight: 600 !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .14em;
+  color: var(--gn-maroon);
+}
+html[data-style="gnar"] .ons-brand-name { font-family: var(--font-display) !important; font-weight: 400 !important; font-size: 22px !important; color: var(--gn-red) !important; }
+
+/* Frame: a blood rule under the top bar; the sheet is a black sleeve with a maroon edge. */
+html[data-style="gnar"] .ons-topbar { border-bottom: 3px solid var(--gn-blood); }
+html[data-style="gnar"] .ons-sheet-main { border: 2px solid var(--border); }
+html[data-style="gnar"] .ons-sidebar nav a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--gn-blood); color: var(--gn-red) !important; background: var(--active) !important; }
+
+/* Cards and tiles: maroon-grey border, hard blood shadow. Tinted ones take their area's mark. */
+html[data-style="gnar"] .ons-card, html[data-style="gnar"] .ons-tile { border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--gn-blood); }
+html[data-style="gnar"] .ons-card.t, html[data-style="gnar"] .ons-tile.t { border-color: var(--t-mark); }
+html[data-style="gnar"] .ons-scene { border: 2px solid var(--border); }
+html[data-style="gnar"] .ons-table th { border-bottom: 2px solid var(--gn-blood); }
+html[data-style="gnar"] .ons-badge { border: 1px solid currentColor; font-weight: 600; }
+
+/* Buttons: blood-red slabs that press in. */
+html[data-style="gnar"] .ons-btn { border-width: 2px; box-shadow: 3px 3px 0 var(--gn-blood); }
+html[data-style="gnar"] .ons-btn.pri { border-color: var(--gn-blood-hi); box-shadow: 3px 3px 0 var(--gn-black); }
+html[data-style="gnar"] .ons-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+html[data-style="gnar"] .ons-input, html[data-style="gnar"] .ons-select { border-width: 2px; }
+html[data-style="gnar"] .ons-bar { box-shadow: inset 0 0 0 1px var(--border); }

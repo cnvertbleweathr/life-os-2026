@@ -2,7 +2,7 @@
    tailwind.config.js maps every colour name to these variables, including the old Almanac names
    (canvas, surface, faint, green…), so existing classes follow the theme. Pages that used hex literals
    were codemodded to var(--token). Reference build: docs/design/directions/6-logbook-color/. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Pirata+One&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -142,7 +142,7 @@ body {
 .ons-theme-btn:hover { background: var(--raised); }
 .ons-theme-btn .in-dark, [data-theme="dark"] .ons-theme-btn .in-light { display: none; }
 [data-theme="dark"] .ons-theme-btn .in-dark { display: block; }
-html[data-style="arcade"] .ons-theme-btn { display: none; } /* Arcade is dark only */
+html[data-style="arcade"] .ons-theme-btn, html[data-style="gnar"] .ons-theme-btn { display: none; } /* Arcade and Gnarcisystem are dark only */
 
 /* ── Pixel title scenes (components/ui/PixelScene.tsx) ── */
 .ons-scene { display: block; width: 100%; height: 98px; padding: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--px-sky); cursor: pointer; position: relative; }
@@ -718,6 +718,8 @@ a.ons-ticker-item:focus-visible { outline: 2px solid var(--hue); outline-offset:
   --sw-logbook-font: "IBM Plex Sans", system-ui, sans-serif;
   --sw-jelly-bg: #ffd84d;   --sw-jelly-ink: #111111;   --sw-jelly-ring: #3554f5;
   --sw-jelly-font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --sw-gnar-bg: #0a0a0a;    --sw-gnar-ink: #ff4d4f;    --sw-gnar-ring: #c98a8f;
+  --sw-gnar-font: "Pirata One", Georgia, serif;
 }
 .ons-style-switch { display: inline-flex; align-items: center; gap: 8px; }
 .ons-style-seg { display: inline-flex; height: 32px; border: 1px solid var(--control); border-radius: 6px; overflow: hidden; background: var(--sheet); }
@@ -727,6 +729,7 @@ a.ons-ticker-item:focus-visible { outline: 2px solid var(--hue); outline-offset:
 .ons-style-seg button[data-swatch="brutalist"] { --sw-ring: var(--sw-brutal-ring);  background: var(--sw-brutal-bg);  color: var(--sw-brutal-ink);  font: 700 12px/30px var(--sw-brutal-font); text-transform: uppercase; }
 .ons-style-seg button[data-swatch="logbook"]   { --sw-ring: var(--sw-logbook-ring); background: var(--sw-logbook-bg); color: var(--sw-logbook-ink); font: 500 12px/30px var(--sw-logbook-font); }
 .ons-style-seg button[data-swatch="jelly"]     { --sw-ring: var(--sw-jelly-ring);   background: var(--sw-jelly-bg);   color: var(--sw-jelly-ink);   font: 900 12px/30px var(--sw-jelly-font); letter-spacing: -.02em; text-transform: uppercase; }
+.ons-style-seg button[data-swatch="gnar"]      { --sw-ring: var(--sw-gnar-ring);    background: var(--sw-gnar-bg);    color: var(--sw-gnar-ink);    font: 400 16px/30px var(--sw-gnar-font); letter-spacing: .02em; }
 .ons-style-seg button:hover { box-shadow: inset 0 0 0 1px var(--sw-ring); }
 .ons-style-seg button[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--sw-ring), inset 0 -5px 0 var(--sw-ring); }
 .ons-style-seg button:focus-visible { outline: 2px solid var(--hue); outline-offset: -4px; }
@@ -739,5 +742,8 @@ html[data-style="jelly"] .ons-style-seg { border-width: 2px; box-shadow: 2px 2px
 html[data-style="jelly"] .ons-style-seg button + button { border-left-width: 2px; }
 @media (max-width: 767px) {
   .ons-style-switch.is-compact .ons-scan-btn { display: none; }
-  .ons-style-seg button { padding: 0 7px; }
+  /* Five swatches plus the theme button must fit beside the brand at 390px. */
+  .ons-style-seg button { padding: 0 4px; font-size: 11px; }
+  .ons-style-seg button[data-swatch="arcade"] { font-size: 7px; }
+  .ons-style-seg button[data-swatch="gnar"] { font-size: 15px; }
 }

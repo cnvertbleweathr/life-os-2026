@@ -3,6 +3,7 @@ import "./globals.css";
 import "./styles/arcade.css";
 import "./styles/brutalist.css";
 import "./styles/jelly.css";
+import "./styles/gnar.css";
 import { STYLE_INIT } from "@/lib/style";
 
 export const metadata: Metadata = {

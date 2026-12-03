@@ -135,3 +135,31 @@ html[data-style="jelly"] .wl-pipe li:last-child { background: var(--jk-yellow); 
   html[data-style="jelly"] .wl-title { font-size: 54px; }
   html[data-style="jelly"] .wl-h2 { font-size: 30px; }
 }
+
+/* ── Gnarcisystem: a thrash record sleeve. "Narcisystem" becomes GNARCISYSTEM in blackletter, dripping. ── */
+html[data-style="gnar"] .wl-nav { border-bottom: 3px solid var(--gn-blood); }
+html[data-style="gnar"] .wl-mark { font: 400 26px/1 var(--font-display); color: var(--gn-red); }
+html[data-style="gnar"] .wl-badge { border-color: var(--gn-blood-hi); color: var(--gn-red); }
+html[data-style="gnar"] .wl-title { position: relative; font: 400 88px/.95 var(--font-display); letter-spacing: .01em; color: var(--ink); max-width: 15ch; padding-bottom: 34px; margin-bottom: 24px; }
+html[data-style="gnar"] .wl-title span { display: inline-block; color: var(--gn-title); text-transform: uppercase; text-shadow: 4px 4px 0 var(--gn-black), 6px 6px 0 var(--gn-blood); }
+html[data-style="gnar"] .wl-title span::before { content: "G"; }
+html[data-style="gnar"] .wl-title::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: min(100%, 600px); height: 26px; pointer-events: none;
+  background: var(--gn-blood); -webkit-mask: var(--gn-drips) repeat-x 0 0 / 120px 26px; mask: var(--gn-drips) repeat-x 0 0 / 120px 26px;
+}
+html[data-style="gnar"] .wl-btn { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; border: 2px solid var(--gn-blood-hi); box-shadow: 4px 4px 0 var(--gn-black); }
+html[data-style="gnar"] .wl-btn.s { border-color: var(--control); box-shadow: 4px 4px 0 var(--gn-blood); }
+html[data-style="gnar"] .wl-btn:active { transform: translate(4px, 4px); box-shadow: none; }
+html[data-style="gnar"] .wl-term { border: 2px solid var(--gn-blood); background: var(--frame); color: var(--ink-2); box-shadow: 6px 6px 0 var(--gn-blood); }
+html[data-style="gnar"] .wl-specs > div { border-top: 3px solid var(--gn-blood); }
+html[data-style="gnar"] .wl-specs dd { color: var(--gn-red); }
+html[data-style="gnar"] .wl-h2 { font: 400 44px/1 var(--font-display); color: var(--gn-title); text-shadow: 3px 3px 0 var(--gn-black); }
+html[data-style="gnar"] .wl-feature { border: 2px solid var(--t-mark); box-shadow: 4px 4px 0 var(--gn-blood); }
+html[data-style="gnar"] .wl-feature h3 { font: 400 24px/1.1 var(--font-display); }
+html[data-style="gnar"] .wl-pipe li { border-width: 2px; border-color: var(--border); }
+html[data-style="gnar"] .wl-pipe li:last-child { background: var(--gn-blood); border-color: var(--gn-blood-hi); color: var(--gn-bone); }
+html[data-style="gnar"] .wl-v { color: var(--gn-red); }
+@media (max-width: 600px) {
+  html[data-style="gnar"] .wl-title { font-size: 50px; }
+  html[data-style="gnar"] .wl-h2 { font-size: 32px; }
+}
