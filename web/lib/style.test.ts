@@ -10,11 +10,18 @@ test("unknown or missing saved style falls back to brutalist (the default since 
   assert.equal(resolveStyle("logbook"), "logbook");
   assert.equal(resolveStyle("brutalist"), "brutalist");
   assert.equal(resolveStyle("jelly"), "jelly");
+  assert.equal(resolveStyle("gnar"), "gnar");
 });
 
 test("arcade is dark only, even with a saved light choice", () => {
   assert.equal(hasLightMode("arcade"), false);
   assert.equal(resolveTheme("arcade", "light", false), "dark");
+});
+
+test("gnarcisystem is dark only, even with a saved light choice", () => {
+  assert.equal(hasLightMode("gnar"), false);
+  assert.equal(resolveTheme("gnar", "light", false), "dark");
+  assert.equal(resolveTheme("gnar", null, false), "dark");
 });
 
 test("a saved light choice comes back when leaving arcade", () => {
@@ -43,7 +50,7 @@ test("the owner cookie sends / to /week, anything else to /welcome", () => {
 test("the pre-paint script makes the same choices as resolveStyle/resolveTheme", async () => {
   const { runInNewContext } = await import("node:vm");
   const { STYLE_INIT } = await import("./style.ts");
-  for (const s of [null, "bogus", "arcade", "brutalist", "logbook", "jelly"])
+  for (const s of [null, "bogus", "arcade", "brutalist", "logbook", "jelly", "gnar"])
     for (const t of [null, "light", "dark"])
       for (const os of [false, true]) {
         const store: Record<string, string | null> = { "ons-style": s, "ons-theme": t };
@@ -68,4 +75,5 @@ test("the phone browser bar takes each style's frame colour", () => {
   assert.equal(themeColorFor("logbook", "dark"), "#0f1210");
   assert.equal(themeColorFor("jelly", "light"), "#f4f0e8");
   assert.equal(themeColorFor("jelly", "dark"), "#101010");
+  assert.equal(themeColorFor("gnar", "dark"), "#0a0a0a");
 });

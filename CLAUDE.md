@@ -14,14 +14,16 @@
 
 ## Design work (web/)
 
-ONS has **three site styles**. The owner chose them on 2026-12-02:
+ONS has **five site styles**. The owner chose them on 2026-12-02 and 2026-12-03:
 - **Brutalist** (the default since 2026-12-02);
 - **Arcade** (dark only);
+- **Jelly** (soft neo-brutalism, light and dark);
+- **Gnarcisystem** ("Gnar": thrash-metal black and blood red, dark only);
 - **Logbook Color**, the November 2026 system with the week as the unit, a tinted L-frame around a white sheet, area colours, IBM Plex, light/dark themes and pixel title scenes.
 
 `DESIGN.md` → Site Styles describes how they work, and the rest of `DESIGN.md` is Logbook Color in full. A visitor without the `ons-owner` cookie lands on the Welcome page (`web/app/welcome/`); the owner lands on This Week (`/week`). No skill may replace these styles on its own initiative.
 
-**Every UI change must look right in all five style/theme pairs** (arcade/dark, brutalist/light and dark, logbook/light and dark). Extra styles live in `web/app/styles/*.css`, scoped to `html[data-style]`.
+**Every UI change must look right in all eight style/theme pairs** (arcade/dark, brutalist/light and dark, logbook/light and dark, jelly/light and dark, gnar/dark). Extra styles live in `web/app/styles/*.css`, scoped to `html[data-style]`.
 
 **Token source.** `web/app/globals.css` defines every colour as a CSS variable for both themes (`html[data-theme]`); `web/tailwind.config.js` maps Tailwind colour names to those variables, including the old Almanac names (`canvas`, `surface`, `faint`, `green`…), so pages that still use them follow the theme. Never hard-code a hex in a page: use `var(--token)` or a Tailwind colour. The shell, nav, theme switch and primitives are migrated. Individual pages still carry Almanac habits (tracked caps, stat bands, the Home masthead) until each is rebuilt. The mockup in `docs/design/directions/6-logbook-color/` remains the visual reference.
 

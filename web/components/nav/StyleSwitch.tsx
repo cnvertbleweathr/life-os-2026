@@ -1,6 +1,6 @@
 "use client";
 
-// Site style picker: Arcade · Brutal (default) · Logbook · Jelly. A radio group (arrow keys move and select).
+// Site style picker: Arcade · Brutal (default) · Logbook · Jelly · Gnar. A radio group (arrow keys move and select).
 // Each option is drawn in its own style's font and colours (globals.css → Style switch), so it previews itself.
 // Switching is instant (no transition) and saved per browser (lib/style.ts). In Arcade a second control
 // turns the CRT scanlines on or off. Used in the TopBar and in the Welcome page nav.

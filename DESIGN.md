@@ -157,18 +157,19 @@ components:
 
 # Site Styles (owner's choice, 2026-12-02)
 
-ONS has four site-wide styles, picked from the style switch in the top bar (and on the Welcome page). The choice is saved per browser in `ons-style`.
+ONS has five site-wide styles, picked from the style switch in the top bar (and on the Welcome page). The choice is saved per browser in `ons-style`.
 
 - **Arcade:** an 80s cabinet. Neon on near-black (cyan `#05d9e8` = today/selection/focus, magenta `#ff2a6d` shadows, yellow `#f9f871` titles), Press Start 2P for page titles, card heads, labels and chips only, square corners, 3px borders with hard offset shadows, segmented "HP" progress bars, and optional static CRT scanlines (`ons-scanlines`). **Dark only**: the theme button hides and T does nothing.
 - **Brutalist ("release notes", the default; the owner switched it from Arcade on 2026-12-02):** paper `#f1efe9` and ink, one hot accent, oversized uppercase Space Grotesk titles, 3px rules, hard shadows, square corners. Light by default, with an inverted dark mode (black with acid green `#b6ff3b`).
 - **Logbook Color:** the system described below, unchanged. Light and dark.
 - **Jelly (after jellykit.site, added 2026-12-02):** soft-cornered neo-brutalism. Cream paper `#f4f0e8` and ink `#111` (dark: `#101010` with cream ink), 2px ink borders, hard ink offset shadows, small 6–10px corners, black-weight uppercase Inter titles with tight tracking, a yellow highlighter `#ffd84d` for primary buttons and the active nav item, candy life-area marks. Follows the OS for light/dark until the owner picks.
+- **Gnarcisystem ("Gnar", added 2026-12-03; modelled on a thrash-metal record sleeve):** pitch black `#0a0a0a`, blood red as the primary (`#8a0303` fills and hard shadows, `#ff4d4f` wherever red carries text), greys and light maroon `#c98a8f` as accents. Pirata One blackletter for page titles, card heads and the brand; static blood drips under page titles and the Welcome hero, where "Narcisystem" reads GNARCISYSTEM. Life-area tiles are near-black wine with their area colour kept on the edge. Square corners. **Dark only**, like Arcade. No motion.
 
 The phone browser bar (`<meta name="theme-color">`) follows each style/theme's frame colour (`themeColorFor` in `web/lib/style.ts`).
 
 How it's built: `<html data-style>` is set before first paint (`STYLE_INIT` in `web/lib/style.ts`, with its rules pinned by `web/lib/style.test.ts`). Each extra style lives in `web/app/styles/<style>.css`, and every rule there is scoped to `html[data-style="<style>"]`. Those files re-point the colour tokens and `--font-body` / `--font-mono` / `--font-display`. Logbook's rules in `globals.css` are the base. Numbers and tables stay in Plex Mono in every style.
 
-**The One Token Set Rule.** Every token is defined for every style/theme pair: arcade/dark, brutalist/light, brutalist/dark, logbook/light, logbook/dark, jelly/light, jelly/dark. Never hard-code a hex in a component.
+**The One Token Set Rule.** Every token is defined for every style/theme pair: arcade/dark, brutalist/light, brutalist/dark, logbook/light, logbook/dark, jelly/light, jelly/dark, gnar/dark. Never hard-code a hex in a component.
 
 # Design System: ONS (Logbook Color)
 
