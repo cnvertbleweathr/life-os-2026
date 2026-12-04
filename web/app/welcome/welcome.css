@@ -1,5 +1,6 @@
 /* ── Welcome page (app/welcome/page.tsx). Base = Logbook; Arcade = launch keynote; Brutalist = release notes.
-   Colours are tokens only. No looping motion. */
+   Colours are tokens only. The one looping motion is the hero castle (lib/castleScenes.js), which pauses on click
+   and offscreen and is still under reduced motion. */
 
 .wl { min-height: 100vh; background: var(--frame); color: var(--ink); font-family: var(--font-body); }
 .wl main { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
@@ -18,6 +19,22 @@
 .wl-nav .wl-btn { height: 32px; font-size: 13px; }
 
 .wl-hero { padding: 72px 0 56px; }
+/* Hero castle: text column left, castle right (title rows to terminal). Big-title styles (Brutal, Jelly, Gnar) let the title run
+   across and the castle sits beside the lede. Edges fade so the scene has no box. */
+.wl-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); column-gap: 40px; align-items: start; }
+.wl-hero > * { grid-column: 1; }
+.wl-hero > .wl-specs { grid-column: 1 / -1; }
+.wl-castle { grid-column: 2 !important; grid-row: 1 / span 4; align-self: stretch; position: relative; min-height: 380px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+.wl-castle canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wl-castle:focus-visible { outline: 2px solid var(--hue); outline-offset: 4px; }
+html[data-style="brutalist"] .wl-hero > .wl-title, html[data-style="jelly"] .wl-hero > .wl-title, html[data-style="gnar"] .wl-hero > .wl-title { grid-column: 1 / -1; }
+html[data-style="brutalist"] .wl-castle, html[data-style="jelly"] .wl-castle, html[data-style="gnar"] .wl-castle { grid-row: 2 / span 3; }
+@media (max-width: 900px) {
+  .wl-hero { grid-template-columns: minmax(0, 1fr); }
+  .wl-castle, html[data-style] .wl-castle { grid-column: 1 !important; grid-row: auto; min-height: 320px; margin-top: 28px; }
+}
+@media (max-width: 600px) { .wl-castle, html[data-style] .wl-castle { min-height: 300px; } }
 .wl-title { font: 700 64px/1.02 var(--font-display); letter-spacing: -.02em; margin: 0 0 20px; max-width: 14ch; }
 .wl-title span { color: var(--hue); }
 .wl-lede { font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 56ch; margin: 0 0 28px; text-wrap: pretty; }
