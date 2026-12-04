@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { StyleSwitch } from "@/components/nav/StyleSwitch";
+import { HeroCastle } from "@/components/ui/HeroCastle";
 import { OWNER_COOKIE } from "@/lib/style";
 import "./welcome.css";
 
@@ -42,7 +43,7 @@ const FAQ = [
 ];
 
 const CHANGELOG = [
-  { v: "v2026.12", t: "Three skins: Arcade, Brutal and Logbook. Pick one up top. The data stays exactly as judgmental." },
+  { v: "v2026.12", t: "Five skins: Arcade, Brutal, Logbook, Jelly and Gnar, each with its own castle. Pick one up top. The data stays exactly as judgmental." },
   { v: "v2026.11", t: "The morning paper now prints even when its own editor hates it." },
   { v: "v2026.10", t: "Agents replace single-shot prompts. They call tools now, and they have evals." },
   { v: "v2026.06", t: "Streamlit retired for Next.js + FastAPI. Nobody asked; it was worth it." },
@@ -72,6 +73,7 @@ export default function Welcome() {
             <Link className="wl-btn p" href="/week">Take the tour <span className="wl-g" aria-hidden="true">▸</span></Link>
             <a className="wl-btn s" href={GITHUB} target="_blank" rel="noreferrer"><span className="wl-g" aria-hidden="true">★</span> GitHub</a>
           </div>
+          <HeroCastle className="wl-castle" />
           <pre className="wl-term" aria-label="Example status output">{`$ ons status
 ✓ 46 steps ok   ⏭ 8 skipped   ✗ 2 failed
 ✓ morning paper printed (needs review, as usual)
