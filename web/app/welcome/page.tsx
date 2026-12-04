@@ -64,20 +64,22 @@ export default function Welcome() {
 
       <main>
         <section className="wl-hero" aria-labelledby="wl-title">
-          <h1 id="wl-title" className="wl-title">Welcome to the <span>Narcisystem</span></h1>
-          <p className="wl-lede">
-            Your entire life, piped through a data warehouse. Finally, hard evidence you&apos;re not as productive as you think,
-            and a plan for tomorrow anyway.
-          </p>
-          <div className="wl-ctas">
-            <Link className="wl-btn p" href="/week">Take the tour <span className="wl-g" aria-hidden="true">▸</span></Link>
-            <a className="wl-btn s" href={GITHUB} target="_blank" rel="noreferrer"><span className="wl-g" aria-hidden="true">★</span> GitHub</a>
-          </div>
-          <HeroCastle className="wl-castle" />
-          <pre className="wl-term" aria-label="Example status output">{`$ ons status
+          <div className="wl-hero-main">
+            <h1 id="wl-title" className="wl-title">Welcome to the <span>Narcisystem</span></h1>
+            <p className="wl-lede">
+              Your entire life, piped through a data warehouse. Finally, hard evidence you&apos;re not as productive as you think,
+              and a plan for tomorrow anyway.
+            </p>
+            <div className="wl-ctas">
+              <Link className="wl-btn p" href="/week">Take the tour <span className="wl-g" aria-hidden="true">▸</span></Link>
+              <a className="wl-btn s" href={GITHUB} target="_blank" rel="noreferrer"><span className="wl-g" aria-hidden="true">★</span> GitHub</a>
+            </div>
+            <HeroCastle className="wl-castle" />
+            <pre className="wl-term" aria-label="Example status output">{`$ ons status
 ✓ 46 steps ok   ⏭ 8 skipped   ✗ 2 failed
 ✓ morning paper printed (needs review, as usual)
 ⚠ you skipped legs day. again.`}</pre>
+          </div>
           <dl className="wl-specs">
             {SPECS.map((s) => (
               <div key={s.l}><dt>{s.l}</dt><dd>{s.n}</dd></div>

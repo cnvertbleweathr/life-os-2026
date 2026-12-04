@@ -19,22 +19,33 @@
 .wl-nav .wl-btn { height: 32px; font-size: 13px; }
 
 .wl-hero { padding: 72px 0 56px; }
-/* Hero castle: text column left, castle right (title rows to terminal). Big-title styles (Brutal, Jelly, Gnar) let the title run
-   across and the castle sits beside the lede. Edges fade so the scene has no box. */
-.wl-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); column-gap: 40px; align-items: start; }
-.wl-hero > * { grid-column: 1; }
-.wl-hero > .wl-specs { grid-column: 1 / -1; }
-.wl-castle { grid-column: 2 !important; grid-row: 1 / span 4; align-self: stretch; position: relative; min-height: 380px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+/* Hero castle: a layer behind the hero text. The title runs over the castle's left side, so the two read as
+   layered rather than side by side; a halo in the page colour keeps letters clear of the characters behind them.
+   Per style: where the layer starts (--castle-l), its top (--castle-t) and the castle's centre within it (--castle-cx,
+   read by lib/castleScenes.js). Edges fade so the scene has no box. Phones: a strip between the buttons and the terminal. */
+.wl-hero-main { position: relative; --castle-l: 36%; --castle-t: 40px; --castle-cx: .5; }
+.wl-hero-main > :not(.wl-castle) { position: relative; z-index: 1; }
+.wl-hero-main > .wl-title, .wl-hero-main > .wl-lede { pointer-events: none; }
+.wl-hero-main > .wl-lede { max-width: 24em; }
+.wl-castle { position: absolute; z-index: 0; left: var(--castle-l); right: -64px; top: var(--castle-t); bottom: -24px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 90%, transparent), linear-gradient(to bottom, #000 82%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 16%, #000 90%, transparent), linear-gradient(to bottom, #000 82%, transparent); mask-composite: intersect; }
 .wl-castle canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .wl-castle:focus-visible { outline: 2px solid var(--hue); outline-offset: 4px; }
-html[data-style="brutalist"] .wl-hero > .wl-title, html[data-style="jelly"] .wl-hero > .wl-title, html[data-style="gnar"] .wl-hero > .wl-title { grid-column: 1 / -1; }
-html[data-style="brutalist"] .wl-castle, html[data-style="jelly"] .wl-castle, html[data-style="gnar"] .wl-castle { grid-row: 2 / span 3; }
+.wl-hero-main .wl-title, .wl-hero-main .wl-lede { text-shadow: 0 0 16px var(--frame), 0 0 5px var(--frame), 0 0 2px var(--frame); }
+html[data-style="gnar"] .wl-hero-main { --castle-l: 34%; --castle-t: 96px; --castle-cx: .45; }
+html[data-style="arcade"] .wl-hero-main { --castle-l: 38%; --castle-t: 0px; --castle-cx: .47; }
+html[data-style="brutalist"] .wl-hero-main { --castle-l: 38%; --castle-t: -50px; --castle-cx: .47; }
+html[data-style="logbook"] .wl-hero-main { --castle-l: 30%; --castle-t: -20px; --castle-cx: .46; }
+html[data-style="logbook"] .wl-hero-main > .wl-lede { max-width: 22em; }
+html[data-style="jelly"] .wl-hero-main { --castle-l: 38%; --castle-t: -30px; --castle-cx: .47; }
 @media (max-width: 900px) {
-  .wl-hero { grid-template-columns: minmax(0, 1fr); }
-  .wl-castle, html[data-style] .wl-castle { grid-column: 1 !important; grid-row: auto; min-height: 320px; margin-top: 28px; }
+  .wl-hero-main > .wl-lede { max-width: none; }
+  .wl-castle { position: relative; left: auto; right: auto; top: auto; bottom: auto; display: block; width: 100%; height: 320px; margin-top: 28px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+  .wl-hero-main { --castle-cx: .5 !important; }
 }
-@media (max-width: 600px) { .wl-castle, html[data-style] .wl-castle { min-height: 300px; } }
+@media (max-width: 600px) { .wl-castle { height: 300px; } }
 .wl-title { font: 700 64px/1.02 var(--font-display); letter-spacing: -.02em; margin: 0 0 20px; max-width: 14ch; }
 .wl-title span { color: var(--hue); }
 .wl-lede { font-size: 20px; line-height: 30px; color: var(--ink-2); max-width: 56ch; margin: 0 0 28px; text-wrap: pretty; }
@@ -90,6 +101,7 @@ html[data-style="arcade"] .wl-title {
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 html[data-style="arcade"] .wl-title span { color: transparent; }
+html[data-style="arcade"] .wl-hero-main .wl-title { text-shadow: none; filter: drop-shadow(0 0 10px var(--frame)) drop-shadow(0 0 4px var(--frame)); }
 html[data-style="arcade"] .wl-btn { font: 400 11px/1 var(--font-display); text-transform: uppercase; letter-spacing: .5px; }
 html[data-style="arcade"] .wl-btn.p { box-shadow: 4px 4px 0 var(--arc-cyan); }
 html[data-style="arcade"] .wl-btn.s { border-width: 2px; }
@@ -112,7 +124,7 @@ html[data-style="arcade"] .wl-v { color: var(--arc-cyan); }
 html[data-style="brutalist"] .wl-nav { border-bottom: 3px solid var(--ink); }
 html[data-style="brutalist"] .wl-badge { font-weight: 700; border-width: 2px; border-color: var(--ink); color: var(--ink); }
 html[data-style="brutalist"] .wl-title { font-size: 104px; line-height: .9; margin-bottom: 32px; letter-spacing: -.045em; text-transform: uppercase; max-width: 11ch; }
-html[data-style="brutalist"] .wl-title span { background: var(--brut-accent); color: var(--frame); padding: 0 .08em; }
+html[data-style="brutalist"] .wl-title span { background: var(--brut-accent); color: var(--frame); padding: 0 .08em; text-shadow: none; }
 html[data-style="brutalist"][data-theme="dark"] .wl-title span { color: var(--hue-ink); }
 html[data-style="brutalist"] .wl-btn { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
 html[data-style="brutalist"] .wl-btn.s { border: 3px solid var(--ink); background: transparent; }
@@ -138,7 +150,7 @@ html[data-style="brutalist"] .wl-pipe li:last-child { background: var(--brut-acc
 html[data-style="jelly"] .wl-nav { border-bottom: 2px solid var(--ink); }
 html[data-style="jelly"] .wl-badge { font-weight: 700; border: 2px solid var(--ink); color: var(--ink); border-radius: 999px; }
 html[data-style="jelly"] .wl-title { font-weight: 900; font-size: 96px; line-height: .86; letter-spacing: -.055em; text-transform: uppercase; max-width: 11ch; margin-bottom: 28px; }
-html[data-style="jelly"] .wl-title span { background: var(--jk-yellow); color: var(--jk-yellow-ink); padding: 0 .08em; box-shadow: 4px 4px 0 var(--jk-sh); display: inline-block; transform: rotate(-1deg); }
+html[data-style="jelly"] .wl-title span { background: var(--jk-yellow); color: var(--jk-yellow-ink); padding: 0 .08em; box-shadow: 4px 4px 0 var(--jk-sh); display: inline-block; transform: rotate(-1deg); text-shadow: none; }
 html[data-style="jelly"] .wl-btn { font-weight: 700; border: 2px solid var(--jk-sh); box-shadow: 3px 3px 0 var(--jk-sh); }
 html[data-style="jelly"] .wl-btn:active { transform: translate(3px, 3px); box-shadow: none; }
 html[data-style="jelly"] .wl-btn.s { border-color: var(--ink); }
@@ -158,7 +170,7 @@ html[data-style="gnar"] .wl-nav { border-bottom: 3px solid var(--gn-blood); }
 html[data-style="gnar"] .wl-mark { font: 400 26px/1 var(--font-display); color: var(--gn-red); }
 html[data-style="gnar"] .wl-badge { border-color: var(--gn-blood-hi); color: var(--gn-red); }
 html[data-style="gnar"] .wl-title { position: relative; font: 400 88px/.95 var(--font-display); letter-spacing: .01em; color: var(--ink); max-width: 15ch; padding-bottom: 34px; margin-bottom: 24px; }
-html[data-style="gnar"] .wl-title span { display: inline-block; color: var(--gn-title); text-transform: uppercase; text-shadow: 4px 4px 0 var(--gn-black), 6px 6px 0 var(--gn-blood); }
+html[data-style="gnar"] .wl-title span { display: inline-block; color: var(--gn-title); text-transform: uppercase; text-shadow: 4px 4px 0 var(--gn-black), 6px 6px 0 var(--gn-blood), 0 0 28px var(--frame); }
 html[data-style="gnar"] .wl-title span::before { content: "G"; }
 html[data-style="gnar"] .wl-title::after {
   content: ""; position: absolute; left: 0; bottom: 0; width: min(100%, 600px); height: 26px; pointer-events: none;

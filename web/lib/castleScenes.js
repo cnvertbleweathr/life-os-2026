@@ -1,8 +1,8 @@
 // Text-cell castle scenes, one per site style (after a0s/ascii-reef: every frame is simulated and drawn into a grid
 // of character cells, so no two loops are the same). Used by components/ui/HeroCastle.tsx on /welcome, and by the
 // standalone screensaver page. Engine only: no DOM outside the canvas it's given.
-//   createCastle(canvas, { hero }) → { setStyle, setMode, resize, render(tSeconds) }
-//   mountCastle(el)  — hero wiring: follows <html data-style/data-theme>, stops offscreen / hidden tab,
+//   createCastle(canvas, { hero, cx }) → { setStyle, setMode, setCx, resize, render(tSeconds) }  (cx: castle centre, 0–1 of width)
+//   mountCastle(el)  — hero wiring: follows <html data-style/data-theme> and the element's --castle-cx, stops offscreen / hidden tab,
 //                       click pauses (remembered, shared with PixelScene), reduced motion = still frame.
 // Hero mode draws on a transparent canvas (the page shows through) and leaves out text labels.
 
@@ -43,7 +43,7 @@ export function createCastle(canvas, opts = {}) {
   }
   function layout() {
     const th = T[style];
-    g.k = cw / chh; g.cx = cols / 2; g.gy = Math.round(rows * (hero ? th.hgy ?? th.gy : th.gy));
+    g.k = cw / chh; g.cx = cols * (opts.cx ?? 0.5); g.gy = Math.round(rows * (hero ? th.hgy ?? th.gy : th.gy));
     g.s = Math.min(cols * (hero ? 0.0098 : 0.0085), (rows * (hero ? 0.66 : 0.6)) / (80 * g.k));
   }
   const put = (x, y, c, fg, bg) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= cols || y >= rows) return; const i = y * cols + x; CH[i] = c; FG[i] = fg; BG[i] = bg; };
@@ -157,50 +157,84 @@ export function createCastle(canvas, opts = {}) {
         return "#0b0b1a";
       } },
 
-    brutalist: { gy: 0.72, hgy: 0.8,
-      spec: Object.assign([{ k: "wall", x0: -50, x1: 50, h: 14, roof: "flat", gate: 1, gw: 12, gh: 11 }, { k: "tower", x: -43, w: 16, h: 30, roof: "flat" }, { k: "tower", x: -22, w: 10, h: 46, roof: "flat" },
-        { k: "tower", x: 3, w: 24, h: 36, roof: "flat" }, { k: "tower", x: 25, w: 12, h: 54, roof: "flat" }, { k: "tower", x: 44, w: 14, h: 24, roof: "flat" }], { win: false }),
+    brutalist: { gy: 0.72, hgy: 0.76,
+      // A brutalist civic fortress in oblique projection: each volume has a lit top face, a board-marked front and a
+      // shadowed side. Facades: recessed window grids, precast fins, ribbon windows, slot windows, a blank stair core.
+      // The keep is an inverted ziggurat on pilotis. Plaza with planters and people; crane, skybridge, antenna.
       frame(t) {
         const dk = mode === "dark";
-        const C = dk ? { bg: "#000000", ink: "#8f8b82", acc: "#b6ff3b", mut: "#3a3935", conc: "#262624", tex: "#3d3c38", fin: "#1a1a19", cap: "#4a4944", glass: "#0b0b0b" }
-          : { bg: "#f1efe9", ink: "#0a0a0a", acc: "#ff3b00", mut: "#a8a295", conc: "#1f1f1e", tex: "#3a3a38", fin: "#111111", cap: "#0a0a0a", glass: "#f1efe9" };
-        [[0.05, 0.12, 26, 0.6], [0.4, 0.2, 14, 0.9], [0.7, 0.08, 34, 0.4], [0.2, 0.3, 10, 1.2], [0.85, 0.27, 18, 0.7]].forEach(([fx, fy, len, sp]) => {
-          const x = drift(fx, sp, t, len + 20); for (let j = 0; j < Wd(len); j++) put(x + j, Math.round(fy * g.gy), "━", dk ? "#4a4944" : C.ink); });
-        disc(X(-34), g.gy - Ht(74), Wd(13), (x, y) => put(x, y, "█", C.acc));
-        // tower crane: lattice mast, jib, swinging hook
-        const mx = Math.round(X(64)), mtop = Math.round(g.gy - Ht(66)), jl = Math.round(Wd(44)), cr = dk ? "#6f6a60" : C.ink;
+        const C = dk
+          ? { bg: "#000000", ink: "#8f8b82", acc: "#b6ff3b", front: "#2b2b29", top: "#4a4943", side: "#121211", tex: "#3b3b38", joint: "#1c1c1b", glass: "#070707", lit: "#cfc7ae", far: "#111111", farw: "#1c1c1b", pave: "#1c1c1b", mut: "#3a3935", tree: "#3d4a33" }
+          : { bg: "#f1efe9", ink: "#0a0a0a", acc: "#ff3b00", front: "#3d3c39", top: "#7a776f", side: "#1c1b1a", tex: "#4f4e4a", joint: "#2a2927", glass: "#151515", lit: "#ece2c6", far: "#e2ded4", farw: "#d3cec2", pave: "#d6d2c6", mut: "#a8a295", tree: "#5c6150" };
+        const XU = (u) => Math.round(X(u)), YU = (h) => Math.round(g.gy - Ht(h));
+        // distant city, faint
+        const R = rng(31), sky = mem.bsky || (mem.bsky = (() => { const a = []; let x = 0; while (x < 1) { const w = 0.02 + R() * 0.05; a.push([x, w, 0.12 + R() * 0.5, R()]); x += w + R() * 0.012; } return a; })());
+        for (const [fx, fw, fh, seed] of sky) { const x0 = Math.round(fx * cols), x1 = Math.round((fx + fw) * cols), top = Math.round(g.gy - fh * g.gy * 0.62);
+          for (let y = top; y < g.gy; y++) for (let x = x0; x < x1; x++) put(x, y, (x % 3 === 1 && (y - top) % 3 === 1 && h2(x, y + seed) > 0.4) ? "▪" : "█", (x % 3 === 1 && (y - top) % 3 === 1) ? C.farw : C.far, C.far); }
+        [[0.05, 0.1, 26, 0.6], [0.45, 0.17, 14, 0.9], [0.72, 0.06, 34, 0.4], [0.25, 0.24, 10, 1.2]].forEach(([fx, fy, len, sp]) => {
+          const x = drift(fx, sp, t, len + 20); for (let j = 0; j < Wd(len); j++) put(x + j, Math.round(fy * g.gy), "━", dk ? "#2a2a28" : "#b9b4a8"); });
+        for (let b = 0; b < 4; b++) { const bx = ((b * 37 + t * (2 + b * 0.4)) % (cols + 10)) - 5, by = Math.round(g.gy * 0.3 + Math.sin(t * 0.7 + b) * 3 + b * 2); put(bx, by, Math.floor(t * 3 + b) % 2 ? "v" : "-", C.ink); }
+        // tower crane behind the east block
+        const mx = XU(60), mtop = YU(70), jl = Math.round(Wd(40)), cr = dk ? "#5a574f" : "#2a2927";
         for (let y = mtop; y < g.gy; y++) { put(mx - 1, y, "|", cr); put(mx + 1, y, "|", cr); put(mx, y, (y - mtop) % 2 ? "X" : "-", cr); }
-        for (let x = mx - jl; x <= mx + Math.round(Wd(10)); x++) { put(x, mtop - 1, (x - mx) % 3 === 0 ? "+" : "=", cr); put(x, mtop, (x - mx) % 2 ? "\\" : "/", cr); }
-        txt(mx - 1, mtop - 3, "/^\\", cr); for (let x = mx + 2; x <= mx + Math.round(Wd(10)); x++) put(x, mtop + 1, "█", cr);
-        const hx = Math.round(mx - jl * (0.55 + 0.25 * Math.sin(t * 0.15))), hl = Math.round(Ht(26) + Math.sin(t * 0.4) * 3);
-        for (let y = mtop + 1; y < mtop + hl; y++) put(hx, y, "|", cr);
-        for (let j = -2; j <= 2; j++) put(hx + j, mtop + hl, "█", C.acc);
-        build(this.spec);
-        each((x, y) => { put(x + 1, y, "/", C.mut); put(x + 2, y + 1, "/", C.mut); });
-        each((x, y, m, u, v, p) => {
-          if (m === 1) {
-            const slot = y % 4 === 0 && ((x + p * 2) % 7) < 4 && u > 0.12 && u < 0.88 && v > 0.06 && v < 0.9;
-            if (slot) { const lit = h2(Math.floor(x / 7), y + p) > 0.8 && Math.sin(t * 0.3 + h2(x, p) * 9) > 0; put(x, y, "█", lit ? C.acc : C.glass); return; }
-            if (p === 3 && (x - TOP[3].x0) % 5 === 0) { put(x, y, "▐", C.fin, C.conc); return; }
-            const tie = x % 6 === 3 && y % 4 === 2, pour = y % 4 === 1;
-            put(x, y, tie ? "·" : pour ? "_" : " ", C.tex, C.conc);
-          } else if (m === 5) put(x, y, "█", C.cap);
-          else if (m === 4) put(x, y, "█", C.acc);
-        });
-        // cantilevered balconies on the slim tower
-        const t2 = TOP[2]; if (t2) for (const fv of [0.25, 0.45, 0.65]) { const by = Math.round(t2.top + (g.gy - t2.top) * fv); for (let j = 1; j <= Math.round(Wd(4)); j++) { put(t2.x1 + j, by, "▄", C.cap); put(t2.x1 + j, by + 1, "█", C.conc); put(t2.x1 + j + 1, by + 2, "/", C.mut); } }
-        // skybridge between the keep and the tallest tower
-        const k3 = TOP[3], t4 = TOP[4]; if (k3 && t4) { const by = Math.round(k3.top + (g.gy - k3.top) * 0.3); for (let x = k3.x1 + 1; x < t4.x0; x++) { put(x, by, "▀", C.cap); put(x, by + 1, x % 3 ? "█" : "█", x % 3 ? C.conc : C.glass); put(x, by + 2, "▀", C.cap); put(x + 1, by + 3, "/", C.mut); } }
-        // zig-zag stair on the west tower
-        const t1 = TOP[1]; if (t1) for (let y = t1.top + 2; y < g.gy; y++) { const ph = (y - t1.top) % 6, sx = t1.x0 - 1 - (ph < 3 ? ph : 5 - ph); put(sx, y, ph < 3 ? "\\" : "/", C.ink); put(t1.x0 - 1, y, "|", C.ink); }
-        // water tank on the west tower, antenna on the tallest
-        if (t1) { const wx = Math.round(t1.cx - 2), wy = t1.apex - 1; for (let j = 0; j < 5; j++) { put(wx + j, wy - 2, "█", C.cap); put(wx + j, wy - 1, "█", C.cap); } put(wx, wy, "/", C.ink); put(wx + 4, wy, "\\", C.ink); }
-        if (t4) { const ax = Math.round(t4.cx + 2); for (let j = 1; j <= Math.round(Ht(14)); j++) put(ax, t4.apex - j, j % 3 ? "|" : "+", C.ink); if (Math.floor(t * 1.2) % 2) put(ax, t4.apex - Math.round(Ht(14)) - 1, "•", C.acc);
-          const bx = Math.round(t4.cx - 1), len = Math.round(Ht(22)); for (let r = 0; r < len; r++) { const sw = r > len - 4 ? Math.round(Math.sin(t * 2 + r) * 0.8) : 0; for (let j = 0; j < 3; j++) put(bx + j + sw - 3, t4.top + 2 + r, "█", C.acc); } }
+        for (let x = mx - jl; x <= mx + Math.round(Wd(9)); x++) { put(x, mtop - 1, (x - mx) % 3 === 0 ? "+" : "=", cr); put(x, mtop, (x - mx) % 2 ? "\\" : "/", cr); }
+        txt(mx - 1, mtop - 3, "/^\\", cr); for (let x = mx + 2; x <= mx + Math.round(Wd(9)); x++) put(x, mtop + 1, "█", cr);
+        const hx = Math.round(mx - jl * (0.55 + 0.3 * Math.sin(t * 0.12))), hl = Math.round(Ht(30) + Math.sin(t * 0.35) * 3);
+        for (let y = mtop + 1; y < mtop + hl; y++) put(hx, y, "|", cr); for (let j = -2; j <= 2; j++) put(hx + j, mtop + hl, "▄", cr);
+
+        const D = 2; // oblique depth, in columns
+        const winLit = (x, y) => { const k = h2(Math.floor(x / 5), y * 3.1); return k > 0.8 && Math.sin(t * 0.25 + k * 40) > -0.2 ? (k > 0.965 ? C.acc : C.lit) : null; };
+        const base = (rx, ry, x, y) => { if (rx % 12 === 0 && rx) return ["│", C.joint, C.front]; return [(rx % 6 === 3 && ry % 4 === 2) ? "·" : ry % 4 === 1 ? "_" : " ", C.tex, C.front]; };
+        const faces = {
+          grid: (rx, ry, w, h, x, y) => { if (rx > 0 && rx < w - 1 && ry > 0 && ry < h - 1 && ry % 3 === 1) { if (rx % 5 === 1) return ["█", winLit(x, y) || C.glass]; if (rx % 5 === 2) return ["▌", winLit(x - 1, y) || C.glass, C.side]; } return base(rx, ry, x, y); },
+          fins: (rx, ry, w, h, x, y) => { if (rx % 3 === 0) return ["▐", C.side, C.front]; if (ry % 2 === 0 && ry > 0) return ["█", winLit(x, y) || C.glass]; return ["_", C.tex, C.front]; },
+          band: (rx, ry, w, h, x, y) => { const m = Math.floor(h / 2); if (ry === 0) return ["▀", C.top, C.front]; if (ry === m || ry === m - 1) return rx % 4 === 0 ? ["|", C.front, C.glass] : ["█", winLit(x, y) || C.glass]; if (ry === m + 1) return ["▀", C.side, C.front]; return base(rx, ry, x, y); },
+          slots: (rx, ry, w, h, x, y) => { if (ry % 4 === 0 && ry > 0 && (rx % 7) < 4 && rx > 1 && rx < w - 2) return ["█", winLit(x, y) || C.glass]; if (ry % 4 === 1 && (rx % 7) < 4 && rx > 1 && rx < w - 2) return ["▀", C.side, C.front]; return base(rx, ry, x, y); },
+          core: (rx, ry, w, h, x, y) => { if (rx === Math.floor(w / 2) && ry % 3 !== 0) return ["█", C.glass]; return base(rx, ry + 2, x, y); },
+        };
+        const vol = (x0u, x1u, h0, h1, kind) => {
+          const x0 = XU(x0u), x1 = XU(x1u) - 1, yT = YU(h1), yB = YU(h0) - 1, w = x1 - x0 + 1, h = yB - yT + 1;
+          for (let x = x0 + 1; x <= x1 + 1; x++) put(x, yT - 1, (x + yT) % 4 === 0 ? "-" : " ", C.side, C.top);
+          for (let y = yT; y <= yB; y++) put(x1 + 1, y, y % 4 === 1 ? "_" : " ", C.front, C.side);
+          for (let y = yT - 1; y <= yB - 1; y++) put(x1 + 2, y, " ", C.side, C.side);
+          if (kind === "pilotis") {
+            for (let y = yT; y <= yB; y++) for (let x = x0; x <= x1; x++) { const rx = x - x0, ry = y - yT;
+              if (ry === 0) put(x, y, "▀", C.side, C.front);
+              else if (rx % 7 === 0 || rx % 7 === 1) put(x, y, rx % 7 ? "▌" : "█", C.front, C.side);
+              else if (ry < 2) put(x, y, " ", C.side, C.side);
+              else put(x, y, rx % 7 === 4 ? "|" : " ", C.joint, dk ? "#0d0d0d" : "#262524"); }
+            const dc = Math.round((x0 + x1) / 2); for (let y = yB - 2; y <= yB; y++) for (let x = dc - 2; x <= dc + 2; x++) put(x, y, "█", C.acc);
+          } else for (let y = yT; y <= yB; y++) for (let x = x0; x <= x1; x++) { const r = faces[kind](x - x0, y - yT, w, h, x, y); put(x, y, r[0], r[1], r[2]); }
+          return { x0, x1, yT, yB, cx: Math.round((x0 + x1) / 2) };
+        };
+        // massing, back to front, west to east
+        const west = vol(-54, -36, 0, 26, "grid");
+        const core = vol(-36, -30, 0, 40, "core");
+        const pil = vol(-26, 10, 0, 8, "pilotis");
+        const k1 = vol(-25, 9, 8, 17, "grid");
+        const k2 = vol(-28, 12, 17, 25, "fins");
+        const k3 = vol(-31, 15, 25, 32, "band");
+        const plant = vol(-12, 2, 32, 36, "slots");
+        const tall = vol(18, 28, 0, 56, "slots");
+        const e1 = vol(32, 50, 0, 14, "grid"), e2 = vol(36, 50, 14, 20, "grid"), e3 = vol(41, 50, 20, 25, "fins");
+        // rooftop: louvres on the plant room, water tank on the west block, antenna on the tall tower
+        for (let x = plant.x0 + 1; x < plant.x1; x += 2) put(x, plant.yT + 1, "=", C.side, C.front);
+        { const wx = west.cx - 3, wy = west.yT - 2; for (let j = 0; j < 6; j++) { put(wx + j, wy - 2, "█", C.top); put(wx + j, wy - 1, "█", C.front); } put(wx + 6, wy - 1, "█", C.side); put(wx, wy, "/", C.ink); put(wx + 5, wy, "\\", C.ink); }
+        { const ax = tall.cx + 2, ah = Math.round(Ht(14)); for (let j = 1; j <= ah; j++) put(ax, tall.yT - 1 - j, j % 3 ? "|" : "+", C.ink); if (Math.floor(t * 1.2) % 2) put(ax, tall.yT - 2 - ah, "•", C.acc); }
+        // skybridge from the keep to the tall tower
+        { const by = Math.round((k2.yT + k2.yB) / 2) - 1; for (let x = k2.x1 + 3; x < tall.x0; x++) { put(x, by - 1, " ", C.side, C.top); put(x, by, (x % 3) ? "█" : "|", (x % 3) ? (winLit(x, by) || C.glass) : C.front, C.front); put(x, by + 1, "▀", C.side, C.front); } }
+        // exterior stair down the west block, terraces with planting on the east block
+        for (let y = west.yT + 2; y <= west.yB; y++) { const ph = (y - west.yT) % 6, sx = west.x0 - 1 - (ph < 3 ? ph : 5 - ph); put(sx, y, ph < 3 ? "\\" : "/", C.ink); put(west.x0 - 1, y, "|", C.ink); }
+        for (const v of [e1, e2]) for (let x = v.x0; x < (v === e1 ? e2.x0 : e3.x0); x++) put(x, v.yT - 2, x % 3 ? "@" : "♣", C.tree);
+        // plinth and plaza
         for (let y = g.gy; y < g.gy + 2; y++) for (let x = 0; x < cols; x++) put(x, y, "█", dk ? "#3a3935" : C.ink);
-        for (let x = 0; x < cols; x++) { put(x, g.gy + 3, x % 10 === 0 ? "|" : x % 5 === 0 ? "'" : ".", dk ? "#4a4944" : C.mut); if (!hero && x % 20 === 0) txt(x + 1, g.gy + 4, String((x / 2) | 0) + "m", C.mut); }
-        if (!hero) txt(2, g.gy + 6, "FORTRESS · RELEASE 26.12 · PLAN 1:500 · BÉTON BRUT", dk ? "#8f8b82" : C.ink);
-        for (let b = 0; b < 4; b++) { const bx = ((b * 37 + t * (2 + b * 0.4)) % (cols + 10)) - 5, by = Math.round(g.gy * 0.35 + Math.sin(t * 0.7 + b) * 3 + b * 2); put(bx, by, Math.floor(t * 3 + b) % 2 ? "v" : "-", dk ? "#8f8b82" : C.ink); }
+        for (let y = g.gy + 2; y < rows; y++) { const d = y - g.gy; for (let x = 0; x < cols; x++) { const k = Math.round((x - g.cx) / (4 + d * 0.9)); const onV = Math.abs(x - (g.cx + k * (4 + d * 0.9))) < 0.5;
+          if (d % 2 === 0) put(x, y, "─", C.pave); else if (onV) put(x, y, "│", C.pave); } }
+        for (const pu of [-46, -16, 24, 44]) { const px = XU(pu), py = g.gy + 3; if (py + 1 >= rows) continue; txt(px - 1, py - 1, "@@@", C.tree); put(px, py, "|", C.ink); txt(px - 2, py + 1, "[███]".replace(/█/g, "_"), C.ink); }
+        const P = mem.bppl || (mem.bppl = Array.from({ length: 9 }, (_, i) => { const r = rng(i + 70); return [r(), 1.5 + r() * 3, r() < 0.5 ? 1 : -1, Math.floor(r() * 3)]; }));
+        for (const [ph, sp, dir, lane] of P) { const span = cols + 10, x = dir > 0 ? ((ph * span + t * sp) % span) - 5 : span - 5 - ((ph * span + t * sp) % span), y = g.gy + 2 + lane * 2;
+          if (y < rows) put(x, y, Math.floor(t * 4 + ph * 9) % 2 ? "i" : "ı", C.ink); }
+        if (!hero) txt(2, rows - 1, "CIVIC CENTRE · RELEASE 26.12 · PLAN 1:500 · BÉTON BRUT", dk ? "#8f8b82" : C.ink);
         return C.bg;
       } },
 
@@ -335,6 +369,7 @@ export function createCastle(canvas, opts = {}) {
     render,
     setStyle(s) { if (T[s] && s !== style) { style = s; layout(); } },
     setMode(m) { mode = m === "light" ? "light" : "dark"; },
+    setCx(v) { if (v > 0 && v < 1 && v !== opts.cx) { opts.cx = v; layout(); } },
   };
 }
 
@@ -343,7 +378,7 @@ export function mountCastle(el) {
   const canvas = el.querySelector("canvas"); if (!canvas) return () => {};
   const root = document.documentElement, KEY = "ons-px-paused";
   const c = createCastle(canvas, { hero: true });
-  const sync = () => { c.setStyle(root.dataset.style || "brutalist"); c.setMode(root.dataset.theme || "light"); };
+  const sync = () => { c.setStyle(root.dataset.style || "brutalist"); c.setMode(root.dataset.theme || "light"); c.setCx(parseFloat(getComputedStyle(el).getPropertyValue("--castle-cx")) || 0.5); };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let paused = false; try { paused = localStorage.getItem(KEY) === "1"; } catch {}
   let visible = true, raf = 0, last = 0, t0 = performance.now();
