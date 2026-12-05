@@ -9,6 +9,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { StyleSwitch } from "@/components/nav/StyleSwitch";
 import { HeroCastle } from "@/components/ui/HeroCastle";
+import { GlobeMark } from "@/components/ui/icons";
 import { OWNER_COOKIE } from "@/lib/style";
 import "./welcome.css";
 
@@ -134,10 +135,10 @@ export default function Welcome() {
         </section>
 
         <section className="wl-cta-end">
-          <h2 className="wl-h2">Look around. Judge someone else for once.</h2>
+          <h2 className="wl-h2 wl-endmark"><GlobeMark size={64} stroke="currentColor" sw={1.5} /><span>ONS</span></h2>
           <div className="wl-ctas">
-            <Link className="wl-btn p" href="/week">Take the tour <span className="wl-g" aria-hidden="true">▸</span></Link>
-            <a className="wl-btn s" href={GITHUB} target="_blank" rel="noreferrer"><span className="wl-g" aria-hidden="true">★</span> Steal the code</a>
+            <Link className="wl-btn p" href="/week">Enter <span className="wl-g" aria-hidden="true">▸</span></Link>
+            <a className="wl-btn s" href={GITHUB} target="_blank" rel="noreferrer"><span className="wl-g" aria-hidden="true">★</span> GitHub</a>
           </div>
         </section>
       </main>
