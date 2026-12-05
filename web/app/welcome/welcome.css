@@ -77,6 +77,12 @@ html[data-style="jelly"] .wl-hero-main { --castle-l: 38%; --castle-t: -30px; --c
 .wl-v { display: inline-block; min-width: 88px; font: 600 12px/22px var(--font-mono); color: var(--hue); }
 .wl-cta-end { padding: 64px 0 80px; border-top: 1px solid var(--border); text-align: center; }
 .wl-cta-end .wl-ctas { justify-content: center; margin-top: 20px; }
+/* Closing mark: the globe and ONS, in each style's display face (the .wl-h2 style rules set size and case). */
+.wl-endmark { display: inline-flex; align-items: center; gap: .3em; font-size: 56px; line-height: 1; margin: 0; }
+.wl-endmark svg { width: 1.15em; height: 1.15em; flex: none; color: var(--hue); }
+html[data-style] .wl-cta-end .wl-endmark { font-size: 64px; line-height: 1; }
+html[data-style="arcade"] .wl-cta-end .wl-endmark { font-size: 40px; }
+@media (max-width: 600px) { html[data-style] .wl-cta-end .wl-endmark { font-size: 44px; } html[data-style="arcade"] .wl-cta-end .wl-endmark { font-size: 28px; } }
 .wl-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; max-width: 1120px; margin: 0 auto; padding: 24px 32px 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
 
 @media (max-width: 900px) {
