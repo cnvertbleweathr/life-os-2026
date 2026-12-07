@@ -104,7 +104,7 @@ YEAR = datetime.now().year  # single source — no hardcoded 2026 anywhere
 # Step definition
 # ---------------------------------------------------------------------------
 
-from step_runner import CmdResult, run_cmd   # scripts/ is on sys.path when this runs
+from step_runner import CmdResult, run_cmd, step_status   # scripts/ is on sys.path when this runs
 
 
 class _StepTimedOut(Exception):
@@ -242,7 +242,7 @@ def run_step(step: Step, log_dir: Path) -> dict:
                 f.write("\n--- STDERR ---\n")
                 f.write(stderr_text)
 
-        status = "ok" if proc_returncode == 0 else "failed"
+        status, reason = step_status(proc_returncode, stdout_text)
         result = {
             "name":       step.name,
             "status":     status,
@@ -253,6 +253,8 @@ def run_step(step: Step, log_dir: Path) -> dict:
             "required":   step.required,
             "log":        str(log_path),
         }
+        if reason:
+            result["reason"] = reason
         if status == "failed":
             stderr_tail = (stderr_text or "").strip().splitlines()[-10:]
             result["stderr_tail"] = stderr_tail
