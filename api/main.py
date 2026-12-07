@@ -20,6 +20,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.auth import require_owner
+from api.store import warehouse_path
 from api.routers import (
     cfb,
     checkin,
@@ -41,7 +42,6 @@ from api.routers import (
 )
 
 ROOT    = Path(__file__).resolve().parents[1]
-DB_PATH = str(ROOT / "data" / "warehouse" / "ons.duckdb")
 
 # Load .env explicitly (ONS_WRITE_TOKEN, API keys) instead of relying on
 # launchd or another module having done it. Existing env vars win.
@@ -54,7 +54,7 @@ load_dotenv(ROOT / ".env")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.db = duckdb.connect(DB_PATH, read_only=True)
+    app.state.db = duckdb.connect(str(warehouse_path()), read_only=True)
     yield
     app.state.db.close()
 
@@ -110,4 +110,4 @@ app.include_router(secretary.router, prefix="/api/secretary", tags=["secretary"]
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "db": DB_PATH}
+    return {"status": "ok", "db": str(warehouse_path())}

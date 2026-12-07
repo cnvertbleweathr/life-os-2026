@@ -2,7 +2,8 @@
 # Dev servers that can't touch production:
 #   API  :8001  ONS_DEV=1 → write logs go to .dev-data/ (seeded from data/ on first run), not data/
 #   web  :3001  NEXT_DIST_DIR=.next-dev → never overwrites web/.next, which launchd's `next start` serves
-# Reads still come from the real warehouse (read-only DuckDB). Ctrl-C stops both.
+# Reads come from a copy of the warehouse in .dev-data/warehouse/, refreshed on every start: even a read-only
+# connection to data/warehouse/ons.duckdb blocks the 4am sync (api/store.py → warehouse_path). Ctrl-C stops both.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -12,6 +13,10 @@ if [ ! -d .dev-data ]; then
   for d in habits checkin inbox; do [ -d "data/$d" ] && cp -R "data/$d" .dev-data/; done
   echo "Seeded .dev-data/ from data/ (habits, checkin, inbox)."
 fi
+
+mkdir -p .dev-data/warehouse
+cp data/warehouse/ons.duckdb .dev-data/warehouse/ons.duckdb
+echo "Copied the warehouse to .dev-data/warehouse/ (reads only; refresh by restarting)."
 
 export ONS_DEV=1
 .venv/bin/uvicorn api.main:app --port 8001 --reload &
