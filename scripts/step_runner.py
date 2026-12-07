@@ -87,3 +87,18 @@ def _finish(proc: subprocess.Popen, timeout_s: float, grace_s: float) -> CmdResu
     out, err = _collect(proc, grace_s)
     _signal_group(proc.pid, signal.SIGKILL)            # anything still left in the group
     return CmdResult(None, out, err, timed_out=True)
+
+
+EX_TEMPFAIL = 75   # a step's "can't run right now, try next time" (e.g. the Plex server is switched off)
+
+
+def step_status(returncode: int | None, stdout: str) -> tuple[str, str | None]:
+    """How daily_sync records a finished step: ("ok" | "skipped" | "failed", reason).
+
+    Exit 75 (EX_TEMPFAIL) is a skip, with the step's last line of output as the reason."""
+    if returncode == 0:
+        return "ok", None
+    if returncode == EX_TEMPFAIL:
+        lines = [l.strip() for l in (stdout or "").splitlines() if l.strip()]
+        return "skipped", lines[-1] if lines else "temporarily unavailable"
+    return "failed", None

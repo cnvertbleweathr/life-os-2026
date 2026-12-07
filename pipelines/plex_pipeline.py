@@ -243,6 +243,15 @@ def main() -> int:
     account_id = _account_id()
     print(f"Plex pipeline: {url} (account {account_id or 'all'})")
 
+    # The Plex server is switched off from time to time. Unreachable = skip (exit 75, shown as ⏭ by
+    # daily_sync); plex.history is incremental, so the missed plays load on the next run it is on.
+    # A server that answers with an error (e.g. a bad token) still fails below.
+    try:
+        client.session.get(f"{client.base_url}/identity", timeout=10)
+    except (requests.ConnectionError, requests.Timeout) as e:
+        print(f"Plex server offline ({type(e).__name__}); skipped. Plays load the next time it is on.")
+        return 75
+
     if args.dry_run:
         rows = list(movie_rows(client, account_id, since=0))
         print(f"[dry-run] {len(rows)} movie plays; would merge into plex.history")

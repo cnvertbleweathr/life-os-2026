@@ -95,3 +95,17 @@ def test_a_child_left_running_after_a_normal_exit_is_not_waited_on_forever(tmp_p
     r = step_runner.run_cmd([PY, "-c", code], cwd=tmp_path, timeout_s=3, grace_s=1)
     assert time.monotonic() - start < 10
     assert "done" in r.stdout
+
+
+# ── A step can say "skipped, try later" with exit code 75 (EX_TEMPFAIL) ──
+# The Plex server is switched off from time to time; that is a skip with a reason, not a failure.
+
+def test_exit_75_is_a_skip_with_the_last_line_as_the_reason():
+    assert step_runner.step_status(75, "Plex pipeline: http://x\nPlex server offline; skipped.\n") == (
+        "skipped", "Plex server offline; skipped.")
+
+
+def test_exit_0_is_ok_and_anything_else_failed():
+    assert step_runner.step_status(0, "done\n") == ("ok", None)
+    assert step_runner.step_status(1, "boom\n") == ("failed", None)
+    assert step_runner.step_status(75, "") == ("skipped", "temporarily unavailable")
