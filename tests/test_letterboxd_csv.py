@@ -140,7 +140,7 @@ def test_reimport_and_rss_overlap_make_no_duplicate_watches(tmp_path):
     assert proc.returncode == 0, proc.stdout[-2000:]
 
     with duckdb.connect(str(db), read_only=True) as con:
-        assert con.sql("select count(*) from letterboxd.csv_diary").fetchone()[0] == 6   # re-import merged
+        assert con.execute("select count(*) from letterboxd.csv_diary").fetchall()[0][0] == 6   # re-import merged
 
         stg = con.sql("""select title, watched_date::varchar, source, tmdb_id, liked
                          from main_staging.stg_letterboxd__diary order by 2, 1""").fetchall()
@@ -157,7 +157,7 @@ def test_reimport_and_rss_overlap_make_no_duplicate_watches(tmp_path):
         mart = con.sql("""select title, watch_date::varchar, film_key, watch_number, is_rewatch
                           from main_marts.mart_film_watches order by 2, 1""").fetchall()
         assert len(mart) == 7
-        assert con.sql("select count(*) = count(distinct watch_id) from main_marts.mart_film_watches").fetchone()[0]
+        assert con.execute("select count(*) = count(distinct watch_id) from main_marts.mart_film_watches").fetchall()[0][0]
         heat = [m for m in mart if m[0] == "Heat"]
         assert {m[2] for m in heat} == {"tmdb:949"} and [m[3] for m in heat] == [1, 2, 3]
         assert [m[2] for m in mart if m[0] == "Moana 2"] == ["title:moana 2:2024"]
