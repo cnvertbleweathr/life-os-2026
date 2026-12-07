@@ -55,6 +55,20 @@ def data_dir() -> Path:
     return ROOT / "data"
 
 
+def warehouse_path() -> Path:
+    """The DuckDB warehouse the API reads.
+
+    ONS_DUCKDB_PATH wins when set. Dev servers (ONS_DEV=1) read their own copy in .dev-data/warehouse/,
+    which scripts/dev.sh refreshes on start: even a read-only connection to the real warehouse holds a lock
+    that stops the 4am sync from writing (an orphaned dev API did that for three nights from 2026-12-03).
+    Production reads data/warehouse/ons.duckdb."""
+    if os.getenv("ONS_DUCKDB_PATH"):
+        return Path(os.environ["ONS_DUCKDB_PATH"])
+    if os.getenv("ONS_DEV") == "1":
+        return DEV_DATA_DIR / "warehouse" / "ons.duckdb"
+    return ROOT / "data" / "warehouse" / "ons.duckdb"
+
+
 def local_tz() -> ZoneInfo:
     return ZoneInfo(os.getenv("ONS_TZ", "America/Denver"))
 
