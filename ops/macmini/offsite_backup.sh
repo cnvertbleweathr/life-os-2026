@@ -5,7 +5,7 @@
 # backup_duckdb.py has written and verified its 02:00 copy. Settings in .env:
 #
 #   BACKUP_OFFSITE_DEST    where copies go. user@host:path (over SSH, e.g.
-#                          kg@plex-server:ons-backups → ~/ons-backups) or a
+#                          user@backup-host:ons-backups → ~/ons-backups) or a
 #                          local path. Unset → the script exits 0 and does nothing.
 #   BACKUP_OFFSITE_DAYS    days of copies kept at the destination (default 30).
 #   HEALTHCHECK_BACKUP_URL optional healthchecks.io check: /start, then success

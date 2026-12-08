@@ -1,3 +1,4 @@
+from pathlib import Path
 import duckdb
 import logging
 from typing import List, Dict, Any
@@ -51,4 +52,4 @@ class ReadOnlyDuckDBConnection:
         finally:
             con.close()
 
-db = ReadOnlyDuckDBConnection("/Users/kg/life-os-2026/data/warehouse/ons.duckdb")
+db = ReadOnlyDuckDBConnection(str(Path(__file__).resolve().parents[1] / "data" / "warehouse" / "ons.duckdb"))

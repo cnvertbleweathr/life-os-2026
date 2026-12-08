@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: scripts/install_launchd.py renders {{ROOT}}, {{HOME}} and {{INSTANCE}} into ~/Library/LaunchAgents. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
     <string>com.ons.fastapi</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/kg/life-os-2026/.venv/bin/uvicorn</string>
+        <string>{{ROOT}}/.venv/bin/uvicorn</string>
         <string>api.main:app</string>
         <string>--host</string>
         <string>0.0.0.0</string>
@@ -14,14 +15,19 @@
         <string>8000</string>
     </array>
     <key>WorkingDirectory</key>
-    <string>/Users/kg/life-os-2026</string>
+    <string>{{ROOT}}</string>
     <key>RunAtLoad</key>
     <true/>
     <key>KeepAlive</key>
     <true/>
     <key>StandardOutPath</key>
-    <string>/Users/kg/life-os-2026/data/daily/fastapi.log</string>
+    <string>{{ROOT}}/data/daily/fastapi.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/kg/life-os-2026/data/daily/fastapi.err</string>
+    <string>{{ROOT}}/data/daily/fastapi.err</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>ONS_INSTANCE_DIR</key>
+        <string>{{INSTANCE}}</string>
+    </dict>
 </dict>
 </plist>

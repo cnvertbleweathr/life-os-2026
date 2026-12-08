@@ -1,3 +1,4 @@
+from pathlib import Path
 import logging
 
 logging.basicConfig(
@@ -8,4 +9,4 @@ logging.basicConfig(
 ANTHROPIC_MODEL = "claude-sonnet-4-6"
 ANTHROPIC_MAX_TOKENS = 1000
 OPENCLAW_MAX_MONTHLY_BUDGET = 5.00
-DUCKDB_PATH = "/Users/kg/life-os-2026/data/warehouse/ons.duckdb"
+DUCKDB_PATH = str(Path(__file__).resolve().parents[1] / "data" / "warehouse" / "ons.duckdb")

@@ -20,6 +20,7 @@
 
   IMPORTANT: Update WorkingDirectory to your actual project path.
 -->
+<!-- Template: scripts/install_launchd.py renders {{ROOT}}, {{HOME}} and {{INSTANCE}} into ~/Library/LaunchAgents. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -38,7 +39,7 @@
 
     <!-- Update this to your actual project path -->
     <key>WorkingDirectory</key>
-    <string>/Users/kg/life-os-2026</string>
+    <string>{{ROOT}}</string>
 
     <!-- 2:00am nightly — before the 4am daily sync writes (the sync also backs up at its end) -->
     <key>StartCalendarInterval</key>
@@ -50,10 +51,10 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>/Users/kg/Library/Logs/ons/backup_duckdb.log</string>
+    <string>{{HOME}}/Library/Logs/ons/backup_duckdb.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/kg/Library/Logs/ons/backup_duckdb_error.log</string>
+    <string>{{HOME}}/Library/Logs/ons/backup_duckdb_error.log</string>
 
     <!-- Run even if the scheduled time was missed (e.g. Mac was asleep) -->
     <key>RunAtLoad</key>
@@ -61,8 +62,10 @@
 
     <key>EnvironmentVariables</key>
     <dict>
+        <key>ONS_INSTANCE_DIR</key>
+        <string>{{INSTANCE}}</string>
         <key>PATH</key>
-        <string>/usr/local/bin:/usr/bin:/bin:/Users/kg/.local/bin</string>
+        <string>/usr/local/bin:/usr/bin:/bin:{{HOME}}/.local/bin</string>
     </dict>
 </dict>
 </plist>

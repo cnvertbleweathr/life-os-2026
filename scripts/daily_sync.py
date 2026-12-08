@@ -33,6 +33,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# dbt reads ONS_ROOT for the warehouse and data paths (dbt/profiles); every step inherits it.
+os.environ.setdefault("ONS_ROOT", str(ROOT))
 import sys; sys.path.insert(0, str(ROOT))
 
 # Unload FastAPI before any DuckDB-touching imports (openclaw validates on import).

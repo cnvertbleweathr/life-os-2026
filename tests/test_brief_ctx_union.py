@@ -6,6 +6,7 @@ built (CI)."""
 from __future__ import annotations
 
 import dataclasses
+import os
 import shutil
 import subprocess
 import sys
@@ -23,7 +24,7 @@ from api.instance import DEFAULT  # noqa: E402
 from api.plugs import load_plugs  # noqa: E402
 
 FIXTURE = Path(__file__).parent / "fixtures" / "instance"
-WAREHOUSE = Path("/Users/kg/life-os-2026/data/warehouse/ons.duckdb")
+WAREHOUSE = Path(os.getenv("ONS_TEST_WAREHOUSE", ROOT / "data" / "warehouse" / "ons.duckdb"))
 DBT = shutil.which("dbt") or str(Path(sys.executable).parent / "dbt")
 
 

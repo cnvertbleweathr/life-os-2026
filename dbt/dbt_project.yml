@@ -11,7 +11,7 @@ test-paths: ["tests"]
 
 vars:
   # Where the app's file-based data lives (Spotify exports etc.); brief models read it.
-  data_dir: "{{ env_var('ONS_DATA_DIR', '/Users/kg/life-os-2026/data') }}"
+  data_dir: "{{ env_var('ONS_DATA_DIR', env_var('ONS_ROOT', '') ~ '/data') }}"
 
 on-run-start:
   # news_for_brief joins this; the brief agent writes it (agents/morning_brief/featured.py
