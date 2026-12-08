@@ -86,7 +86,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dbt-duckdb
-        run: pip install dbt-duckdb
+        run: pip install dbt-duckdb pyyaml
+      - name: Generate dbt/macros/plugs (no instance in CI; union_brief_ctx needs it)
+        run: python ../scripts/link_instance.py
       - name: dbt parse (validates Jinja/SQL/schema, no live warehouse needed)
         env:
           DBT_PROFILES_DIR: ./profiles

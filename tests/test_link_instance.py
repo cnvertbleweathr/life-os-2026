@@ -115,3 +115,17 @@ def test_gitignore_block_lists_mirrored_routes(tmp_path):
     assert "# ons-plug begin\n/hello/\n# ons-plug end" in text
     _link(root, _inst(plugs=()))
     assert "/hello/" not in (root / APP / ".gitignore").read_text()
+
+
+def test_brief_ctx_macro_lists_plug_context_models(tmp_path):
+    root = _root(tmp_path)
+    _link(root, _inst())
+    macro = (root / "dbt/macros/plugs/brief_ctx_plug_models.sql").read_text()
+    assert "{% macro brief_ctx_plug_models() %}" in macro
+    assert "return(['brief_ctx_hello'])" in macro
+
+
+def test_brief_ctx_macro_is_empty_without_plugs(tmp_path):
+    root = _root(tmp_path)
+    link(root, DEFAULT, [])
+    assert "return([])" in (root / "dbt/macros/plugs/brief_ctx_plug_models.sql").read_text()

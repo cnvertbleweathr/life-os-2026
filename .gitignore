@@ -189,4 +189,5 @@ checkin/priorities.md
 # Instance plugs mirrored by scripts/link_instance.py (routes: web/app/(app)/.gitignore)
 dbt/models/plugs/
 dbt/seeds/plugs/
+dbt/macros/plugs/
 web/lib/instance.generated.ts
