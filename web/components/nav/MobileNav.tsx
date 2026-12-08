@@ -13,7 +13,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OnsIcon } from "@/components/ui/icons";
-import { NAV, isActive } from "@/components/nav/Sidebar";
+import { NAV, isActive } from "@/lib/nav";
 
 const TABS = [
   { href: "/week",    label: "Week",     icon: "home" },
