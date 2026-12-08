@@ -18,7 +18,8 @@ from __future__ import annotations
 import os
 import signal
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Callable, List, Optional
 from pathlib import Path
 
 GRACE_S = 10
@@ -102,3 +103,21 @@ def step_status(returncode: int | None, stdout: str) -> tuple[str, str | None]:
         lines = [l.strip() for l in (stdout or "").splitlines() if l.strip()]
         return "skipped", lines[-1] if lines else "temporarily unavailable"
     return "failed", None
+
+
+@dataclass
+class Step:
+    name:          str
+    cmd:           List[str]      = None
+    run_fn:        Optional[Callable] = None
+    required:      bool           = False
+    run_if_exists: Optional[Path] = None
+    tags:          List[str]      = field(default_factory=list)
+    run_on_days:   Optional[List[int]] = None
+    timeout_s:     int            = 1200   # kill a hung step so it can't stall the sync
+    # Runs even after a required step has aborted the sync (on whatever data
+    # is there). For the outputs you read every morning: the brief and packet.
+    run_after_abort: bool         = False
+    # Plug steps run in their plug's folder with ONS_ROOT/PYTHONPATH set (scripts/plug_steps.py).
+    cwd:           Optional[Path] = None
+    env:           Optional[dict] = None
