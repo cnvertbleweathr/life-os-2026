@@ -2,7 +2,7 @@
 Secretary settings and templates: load the private YAML, expand template dates,
 publish both to DuckDB for dbt (int_events_tiered).
 
-Real files are private and gitignored (the repo is public), like progeny's:
+Real files are private and gitignored (the repo is public):
 
     data/secretary/secretary.yaml          ← secretary/config/secretary.example.yaml
     data/secretary/templates/*.yaml        ← secretary/config/templates/*.example.yaml

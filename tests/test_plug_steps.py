@@ -67,7 +67,7 @@ def test_no_plugs_changes_nothing():
     assert merge_plug_steps(CORE, [], []) == CORE
 
 
-TODAY = ['strava', 'hardcover', 'habits', 'checkin', 'capture_inbox', 'progeny', 'calendar_export', 'calendar_metrics',
+TODAY = ['strava', 'hardcover', 'habits', 'checkin', 'capture_inbox', 'calendar_export', 'calendar_metrics',
          'aeg_events', 'ticketmaster', 'shows_metrics', 'spotify_ingest', 'spotify_metrics', 'spotify_daily10',
          'spotify_daily10_cover', 'fetch_wod', 'track_lines', 'track_news_signals', 'cfbd_pipeline',
          'cfbd_extended_pipeline', 'mart_cfb_live_strength', 'espn_odds_nba_nhl', 'nba_stats_pipeline',

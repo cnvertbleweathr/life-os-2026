@@ -21,7 +21,6 @@ export const CORE_NAV: NavItem[] = [
   { kind: "link", href: "/fitness", label: "Fitness",          icon: "fitness", area: "run" },
   { kind: "link", href: "/reading", label: "Reading",          icon: "reading", area: "read" },
   { kind: "link", href: "/film",    label: "Film",             icon: "film",    area: "film" },
-  { kind: "link", href: "/progeny", label: "Progeny",          icon: "progeny" },
   { kind: "section", label: "Degenerates Corner" },
   { kind: "link", href: "/cfb",     label: "College Football", icon: "cfb",     area: "edge" },
   { kind: "link", href: "/nba",     label: "NBA",              icon: "nba",     area: "edge" },

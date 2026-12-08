@@ -34,7 +34,7 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M4 9h4M4 12h4M4 15h4M16 9h4M16 12h4M16 15h4" />
     </>
   ),
-  progeny: (
+  sprout: (   // a generic icon (plugs use it, e.g. a family log)
     <>
       <path d="M12 20.5V11" />
       <path d="M12 13c0-3.6-2.6-6-6.5-6 0 3.6 2.6 6 6.5 6z" />
