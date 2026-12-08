@@ -14,6 +14,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from api import espn
+from api.instance import load_instance
 from api.routers import sports
 
 NOW = datetime.now(timezone.utc)
@@ -109,6 +110,28 @@ ROUTES = {
          "links": {"web": {"href": "https://espn.com/a/3"}}, "categories": [{"type": "team", "teamId": 19}]},
     ]},
 }
+
+
+FOLLOWED = """teams:
+  - {league: nba, name: Orlando Magic}
+  - {league: nfl, name: Tampa Bay Buccaneers}
+  - {league: mls, name: Orlando City SC}
+  - {league: mlb, name: Miami Marlins}
+  - {league: nhl, name: Florida Panthers}
+  - {league: nhl, name: Colorado Avalanche}
+  - {league: nba, name: Denver Nuggets}
+  - {league: mlb, name: Colorado Rockies}
+"""
+
+
+@pytest.fixture(autouse=True)
+def followed_teams(monkeypatch, tmp_path):
+    """The followed teams come from instance.yaml; these tests use a temp instance."""
+    (tmp_path / "instance.yaml").write_text(FOLLOWED)
+    monkeypatch.setenv("ONS_INSTANCE_DIR", str(tmp_path))
+    load_instance.cache_clear()
+    yield
+    load_instance.cache_clear()
 
 
 @pytest.fixture()

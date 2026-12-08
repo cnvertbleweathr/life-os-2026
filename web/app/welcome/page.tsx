@@ -1,4 +1,4 @@
-// narcisystem.com for visitors (middleware.ts rewrites `/` here when there's no owner cookie).
+// The public site for visitors (middleware.ts rewrites `/` here when there's no owner cookie).
 // A product page in the README's voice: sarcastic, but every joke lands on a real benefit.
 // Static on purpose: no API calls, so it renders even when the Mac mini's API is down.
 // Numbers are true of the repo as of 2026-12-02 (19 DLT pipelines + Spotify/SugarWOD/weather/calendar,
@@ -11,6 +11,7 @@ import { StyleSwitch } from "@/components/nav/StyleSwitch";
 import { HeroCastle } from "@/components/ui/HeroCastle";
 import { GlobeMark } from "@/components/ui/icons";
 import { OWNER_COOKIE } from "@/lib/style";
+import { INSTANCE } from "@/lib/instance.generated";
 import "./welcome.css";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   description: "Your entire life, piped through a data warehouse. A personal operating system for habits, goals, fitness, reading and college football.",
 };
 
-const GITHUB = "https://github.com/cnvertbleweathr/life-os-2026";
+const GITHUB = INSTANCE.githubUrl;
 
 const SPECS = [
   { n: "20+", l: "data sources" },

@@ -22,6 +22,7 @@
 
   IMPORTANT: Update WorkingDirectory to your actual project path.
 -->
+<!-- Template: scripts/install_launchd.py renders {{ROOT}}, {{HOME}} and {{INSTANCE}} into ~/Library/LaunchAgents. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -37,7 +38,7 @@
 
     <!-- Update to your actual project path -->
     <key>WorkingDirectory</key>
-    <string>/Users/kg/life-os-2026</string>
+    <string>{{ROOT}}</string>
 
     <!-- 4:00am daily -->
     <key>StartCalendarInterval</key>
@@ -49,18 +50,20 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>/Users/kg/Library/Logs/ons/daily_sync.log</string>
+    <string>{{HOME}}/Library/Logs/ons/daily_sync.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/kg/Library/Logs/ons/daily_sync_error.log</string>
+    <string>{{HOME}}/Library/Logs/ons/daily_sync_error.log</string>
 
     <key>RunAtLoad</key>
     <false/>
 
     <key>EnvironmentVariables</key>
     <dict>
+        <key>ONS_INSTANCE_DIR</key>
+        <string>{{INSTANCE}}</string>
         <key>PATH</key>
-        <string>/usr/local/bin:/usr/bin:/bin:/Users/kg/.local/bin</string>
+        <string>/usr/local/bin:/usr/bin:/bin:{{HOME}}/.local/bin</string>
     </dict>
 </dict>
 </plist>

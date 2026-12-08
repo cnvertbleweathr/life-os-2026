@@ -1,5 +1,6 @@
 # openclaw/audit.py
 
+from pathlib import Path
 import json
 import logging
 from datetime import datetime
@@ -34,7 +35,7 @@ def log_openclaw_execution(
         "error_message": error_message,
     }
     
-    audit_file = "/Users/kg/life-os-2026/data/ai/generations.jsonl"
+    audit_file = str(Path(__file__).resolve().parents[1] / "data" / "ai" / "generations.jsonl")
     with open(audit_file, "a") as f:
         f.write(json.dumps(log_entry) + "\n")
     

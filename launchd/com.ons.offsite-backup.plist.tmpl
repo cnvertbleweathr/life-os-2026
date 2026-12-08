@@ -17,6 +17,7 @@
   Logs:
     cat ~/Library/Logs/ons/offsite_backup.log
 -->
+<!-- Template: scripts/install_launchd.py renders {{ROOT}}, {{HOME}} and {{INSTANCE}} into ~/Library/LaunchAgents. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -25,11 +26,11 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/kg/life-os-2026/ops/macmini/offsite_backup.sh</string>
+        <string>{{ROOT}}/ops/macmini/offsite_backup.sh</string>
     </array>
 
     <key>WorkingDirectory</key>
-    <string>/Users/kg/life-os-2026</string>
+    <string>{{ROOT}}</string>
 
     <key>StartCalendarInterval</key>
     <dict>
@@ -40,16 +41,18 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>/Users/kg/Library/Logs/ons/offsite_backup.log</string>
+    <string>{{HOME}}/Library/Logs/ons/offsite_backup.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/kg/Library/Logs/ons/offsite_backup.log</string>
+    <string>{{HOME}}/Library/Logs/ons/offsite_backup.log</string>
 
     <key>RunAtLoad</key>
     <false/>
 
     <key>EnvironmentVariables</key>
     <dict>
+        <key>ONS_INSTANCE_DIR</key>
+        <string>{{INSTANCE}}</string>
         <key>PATH</key>
         <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
     </dict>

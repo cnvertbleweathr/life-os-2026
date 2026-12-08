@@ -33,6 +33,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# dbt reads ONS_ROOT for the warehouse and data paths (dbt/profiles); every step inherits it.
+os.environ.setdefault("ONS_ROOT", str(ROOT))
 import sys; sys.path.insert(0, str(ROOT))
 
 # Unload FastAPI before any DuckDB-touching imports (openclaw validates on import).
@@ -104,28 +106,13 @@ YEAR = datetime.now().year  # single source — no hardcoded 2026 anywhere
 # Step definition
 # ---------------------------------------------------------------------------
 
-from step_runner import CmdResult, run_cmd, step_status   # scripts/ is on sys.path when this runs
+from step_runner import CmdResult, Step, run_cmd, step_status   # scripts/ is on sys.path when this runs
 
 
 class _StepTimedOut(Exception):
     def __init__(self, result: CmdResult):
         super().__init__("step timed out")
         self.result = result
-
-
-@dataclass
-class Step:
-    name:          str
-    cmd:           List[str]      = None
-    run_fn:        Optional[Callable] = None
-    required:      bool           = False
-    run_if_exists: Optional[Path] = None
-    tags:          List[str]      = field(default_factory=list)
-    run_on_days:   Optional[List[int]] = None
-    timeout_s:     int            = 1200   # kill a hung step so it can't stall the sync
-    # Runs even after a required step has aborted the sync (on whatever data
-    # is there). For the outputs you read every morning: the brief and packet.
-    run_after_abort: bool         = False
 
 
 # ---------------------------------------------------------------------------
@@ -218,7 +205,8 @@ def run_step(step: Step, log_dir: Path) -> dict:
         else:
             # Own process group; on timeout the whole group is stopped (after a
             # stack dump), so no child survives holding the DuckDB lock.
-            cmd_result = run_cmd(step.cmd, cwd=ROOT, timeout_s=step.timeout_s)
+            cmd_result = run_cmd(step.cmd, cwd=step.cwd or ROOT, timeout_s=step.timeout_s,
+                                 env=({**os.environ, **step.env} if step.env else None))
             if cmd_result.timed_out:
                 raise _StepTimedOut(cmd_result)
             proc_returncode = cmd_result.returncode
@@ -709,6 +697,13 @@ def build_steps(year: int) -> List[Step]:
         ),
         # Seeds (NBA / NHL team crosswalks, odds provider priorities) are small
         # CSVs in dbt/seeds; reload them so a seed edit reaches the staging views.
+        # Mirror the instance's plug pages and dbt models into place (scripts/link_instance.py), so dbt
+        # builds the current plugs' models. Plug ingest steps run just before this one.
+        Step(
+            name="link_instance",
+            cmd=["python3", "scripts/link_instance.py", "--strict"],
+            tags=["dbt"],
+        ),
         Step(
             name="dbt_seed",
             cmd=["dbt", "seed", "--profiles-dir", "dbt/profiles", "--project-dir", "dbt"],
@@ -956,6 +951,11 @@ def main() -> int:
     log_dir.mkdir(parents=True, exist_ok=True)
 
     all_steps  = build_steps(args.year)
+    # Plugs from the instance folder (instance.yaml → plugs) join by phase; see scripts/plug_steps.py.
+    from api.instance import load_instance
+    from api.plugs import load_plugs
+    from plug_steps import merge_plug_steps
+    all_steps  = merge_plug_steps(all_steps, *load_plugs(load_instance()))
 
     # Filter
     if args.only:

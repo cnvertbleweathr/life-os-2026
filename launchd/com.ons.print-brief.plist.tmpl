@@ -23,6 +23,7 @@
   View logs:
     cat ~/Library/Logs/ons/print_brief.log
 -->
+<!-- Template: scripts/install_launchd.py renders {{ROOT}}, {{HOME}} and {{INSTANCE}} into ~/Library/LaunchAgents. -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -39,7 +40,7 @@
     </array>
 
     <key>WorkingDirectory</key>
-    <string>/Users/kg/life-os-2026</string>
+    <string>{{ROOT}}</string>
 
     <!-- 5:00am, Monday (1) to Friday (5) -->
     <key>StartCalendarInterval</key>
@@ -52,18 +53,20 @@
     </array>
 
     <key>StandardOutPath</key>
-    <string>/Users/kg/Library/Logs/ons/print_brief.log</string>
+    <string>{{HOME}}/Library/Logs/ons/print_brief.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/kg/Library/Logs/ons/print_brief.log</string>
+    <string>{{HOME}}/Library/Logs/ons/print_brief.log</string>
 
     <key>RunAtLoad</key>
     <false/>
 
     <key>EnvironmentVariables</key>
     <dict>
+        <key>ONS_INSTANCE_DIR</key>
+        <string>{{INSTANCE}}</string>
         <key>PATH</key>
-        <string>/usr/local/bin:/usr/bin:/bin:/Users/kg/.local/bin</string>
+        <string>/usr/local/bin:/usr/bin:/bin:{{HOME}}/.local/bin</string>
     </dict>
 </dict>
 </plist>

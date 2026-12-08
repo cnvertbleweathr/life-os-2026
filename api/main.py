@@ -11,6 +11,7 @@ DuckDB is opened read-only on startup and shared across requests.
 
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -20,6 +21,9 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.auth import require_owner
+from api.instance import load_instance
+from api.plug_routes import mount_plugs
+from api.plugs import load_plugs
 from api.store import warehouse_path
 from api.routers import (
     cfb,
@@ -66,16 +70,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Allow Next.js dev server and production domain
+# Allow the Next.js servers and the instance's own domains (instance.yaml → site_domains).
+INSTANCE = load_instance()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000",   # Next.js dev
-        "http://localhost:3001",
-        "https://capuchin.cyou",   # production domain
-        "https://www.capuchin.cyou",
-        "https://narcisystem.com",
-        "https://www.narcisystem.com"
+        "http://localhost:3000",   # Next.js production server
+        "http://localhost:3001",   # Next.js dev server
+        *INSTANCE.site_domains,
     ],
     allow_credentials=True,
     allow_methods=["GET", "POST"],
@@ -108,6 +110,16 @@ app.include_router(progeny.router, prefix="/api/progeny", tags=["progeny"], depe
 # Secretary: birthdays and family names, so owner-only for reads too. Done/dismiss append to a JSONL log.
 app.include_router(secretary.router, prefix="/api/secretary", tags=["secretary"], dependencies=owner_only)
 
+# Plugs from the instance folder. A plug that can't load is reported by /api/health, not fatal.
+PLUGS, PLUG_PROBLEMS = load_plugs(INSTANCE)
+PLUG_PROBLEMS += mount_plugs(app, PLUGS, owner_only)
+for _p in PLUG_PROBLEMS:
+    logging.getLogger("ons.plugs").error("plug %s skipped: %s (%s)", _p.name, _p.reason, _p.file)
+
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "db": str(warehouse_path())}
+    return {
+        "status": "ok",
+        "db": str(warehouse_path()),
+        "plug_problems": [{"name": p.name, "reason": p.reason} for p in PLUG_PROBLEMS],
+    }

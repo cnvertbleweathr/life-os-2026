@@ -3,6 +3,8 @@ ons:
   outputs:
     dev:
       type: duckdb
-      path: '/Users/kg/life-os-2026/data/warehouse/ons.duckdb'
+      # ONS_ROOT is set by scripts/daily_sync.py (export it to run dbt by hand); unset, the path fails loudly
+      # instead of creating a new empty warehouse somewhere.
+      path: "{{ env_var('ONS_DUCKDB_PATH', env_var('ONS_ROOT', '') ~ '/data/warehouse/ons.duckdb') }}"
       extensions:
         - fts

@@ -3,7 +3,7 @@ api/espn.py — thin async client for ESPN's public (unofficial) site API.
 
 Replaces streamed.pk (dead as of 2026-10). Used by /api/sports for:
   - today's scoreboards across the leagues we care about (live scores)
-  - next scheduled game for each of MY_TEAMS
+  - next scheduled game for each of my_teams()
   - team news
 
 ESPN publishes no rate limit, so everything goes through a small in-process
@@ -44,16 +44,10 @@ class MyTeam:
     name: str  # must match ESPN displayName (case-insensitive)
 
 
-MY_TEAMS: list[MyTeam] = [
-    MyTeam("nba", "Orlando Magic"),
-    MyTeam("nfl", "Tampa Bay Buccaneers"),
-    MyTeam("mls", "Orlando City SC"),
-    MyTeam("mlb", "Miami Marlins"),
-    MyTeam("nhl", "Florida Panthers"),
-    MyTeam("nhl", "Colorado Avalanche"),
-    MyTeam("nba", "Denver Nuggets"),
-    MyTeam("mlb", "Colorado Rockies"),
-]
+def my_teams() -> list[MyTeam]:
+    """The followed teams, from instance.yaml (teams). None without an instance."""
+    from api.instance import load_instance
+    return [MyTeam(t.league, t.name) for t in load_instance().teams]
 
 # ── TTL cache ────────────────────────────────────────────────────────────────
 
@@ -191,7 +185,7 @@ async def resolve_team_ids(client: httpx.AsyncClient) -> tuple[dict[MyTeam, dict
     """MyTeam -> {id, logo, abbr, name} using each league's /teams listing (cached 24h)."""
     out: dict[MyTeam, dict] = {}
     errors: list[str] = []
-    leagues = sorted({t.league for t in MY_TEAMS})
+    leagues = sorted({t.league for t in my_teams()})
 
     async def one(league: str):
         path = LEAGUES[league][0]
@@ -209,7 +203,7 @@ async def resolve_team_ids(client: httpx.AsyncClient) -> tuple[dict[MyTeam, dict
             for lg in s.get("leagues", [])
             for t in lg.get("teams", [])
         ]
-        for mt in (t for t in MY_TEAMS if t.league == league):
+        for mt in (t for t in my_teams() if t.league == league):
             match = next((t for t in teams if (t.get("displayName") or "").lower() == mt.name.lower()), None)
             if match is None:  # tolerate small naming drift ("Orlando City" vs "Orlando City SC")
                 match = next((t for t in teams if mt.name.lower() in (t.get("displayName") or "").lower()

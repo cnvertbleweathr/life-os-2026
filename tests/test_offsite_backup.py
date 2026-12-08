@@ -110,6 +110,6 @@ def test_rejects_bad_retention(tmp_path, src):
 
 def test_rejects_unsafe_destination_path(tmp_path, src):
     _backup(src, date.today())
-    r = _run(tmp_path, dest="kg@plex-server:ons;rm -rf ~")
+    r = _run(tmp_path, dest="user@backup-host:ons;rm -rf ~")
     assert r.returncode == 1
     assert "won't pass to a shell" in r.stderr

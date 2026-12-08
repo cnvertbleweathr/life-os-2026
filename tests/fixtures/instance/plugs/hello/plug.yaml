@@ -1,0 +1,11 @@
+# A test plug: proves the boundary end to end (API route, page, nav entry, sync step, brief context).
+name: hello
+api: {router: api/router.py, prefix: /api/hello, owner_only: false}
+web:
+  pages: [hello]
+  nav: [{href: /hello, label: Hello, icon: hello, section: Play}]
+steps:
+  - {name: hello_step, cmd: [python3, pipelines/hello_step.py], phase: after_dbt}
+dbt: {models: dbt/models}
+brief: {context_model: brief_ctx_hello}
+env: []

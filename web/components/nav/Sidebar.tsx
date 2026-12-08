@@ -3,39 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { OnsIcon, GlobeMark } from "@/components/ui/icons";
+import { NAV, isActive } from "@/lib/nav";
 
-type NavItem =
-  | { kind: "section"; label: string }
-  | { kind: "link"; href: string; label: string; icon: string; area?: string };
-
-// Logbook Color groups (DESIGN.md → Layout). `area` colours the icon with that life area's mark.
-export const NAV: NavItem[] = [
-  { kind: "section", label: "Today" },
-  { kind: "link", href: "/week",    label: "This week",        icon: "home" },
-  { kind: "link", href: "/habits",  label: "Habits",           icon: "habits",  area: "habit" },
-  { kind: "link", href: "/checkin", label: "Check-in",         icon: "checkin", area: "check" },
-  { kind: "link", href: "/capture", label: "Capture",          icon: "inbox",   area: "check" },
-  { kind: "link", href: "/secretary", label: "Secretary",      icon: "secretary", area: "plan" },
-  { kind: "section", label: "Track" },
-  { kind: "link", href: "/goals",   label: "Goals",            icon: "goals" },
-  { kind: "link", href: "/fitness", label: "Fitness",          icon: "fitness", area: "run" },
-  { kind: "link", href: "/reading", label: "Reading",          icon: "reading", area: "read" },
-  { kind: "link", href: "/film",    label: "Film",             icon: "film",    area: "film" },
-  { kind: "link", href: "/progeny", label: "Progeny",          icon: "progeny" },
-  { kind: "section", label: "Degenerates Corner" },
-  { kind: "link", href: "/cfb",     label: "College Football", icon: "cfb",     area: "edge" },
-  { kind: "link", href: "/nba",     label: "NBA",              icon: "nba",     area: "edge" },
-  { kind: "link", href: "/nhl",     label: "NHL",              icon: "nhl",     area: "edge" },
-  { kind: "section", label: "Play" },
-  { kind: "link", href: "/music",   label: "Music",            icon: "music" },
-  { kind: "link", href: "/kglw",    label: "King Gizzard",     icon: "kglw" },
-  { kind: "link", href: "/sports",  label: "Sports",           icon: "sports" },
-];
-
-/** Shared by the sidebar, top bar and phone nav so "active" means the same thing. */
-export function isActive(path: string, href: string): boolean {
-  return path === href || path.startsWith(href + "/");
-}
+// NAV and isActive moved to web/lib/nav.ts (core menu + plug entries); re-exported for existing imports.
+export { NAV, isActive };
 
 /** The group and label for the current route, for the breadcrumb. */
 export function routeLabel(path: string): { group: string; label: string } {
