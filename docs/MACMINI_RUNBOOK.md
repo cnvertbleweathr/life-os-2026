@@ -390,8 +390,14 @@ git checkout main && git pull --ff-only
 # 1. Keep the current build so a rollback is one move (outside the repo, kept until the next deploy)
 rm -rf ~/ons-next-previous && cp -R web/.next ~/ons-next-previous
 
-# 2. Build (from web/, where package.json is); stop here if it fails, as production is untouched until step 3
+# 2. Build (from web/, where package.json is); stop here if it fails, as production is untouched until step 3.
+#    `npm run build` first runs scripts/link-instance.sh, which copies the instance's plug pages into place.
 (cd web && npm run build)
+
+# 2b. Only if launchd/*.plist.tmpl changed: re-render the installed jobs (writes only jobs already installed).
+#     A changed daily-sync, print-brief or backup job takes effect on its next launch; reload it to be sure:
+#     launchctl unload ~/Library/LaunchAgents/<job>.plist && launchctl load ~/Library/LaunchAgents/<job>.plist
+.venv/bin/python scripts/install_launchd.py --dry-run && .venv/bin/python scripts/install_launchd.py
 
 # 3. Restart the web app; restart the API too if api/ changed in this merge
 launchctl kickstart -k gui/$(id -u)/com.ons.nextjs
@@ -404,6 +410,12 @@ curl -fsS -o /dev/null -w "public %{http_code}\n" https://narcisystem.com/
 ```
 
 Then open narcisystem.com in a browser, in light and dark, and check the pages the merge touched.
+`/api/health` lists `plug_problems`; it should be `[]`.
+
+**The instance.** Since the 2026-12 split, the owner's config (domains, followed teams, enabled plugs) and
+private plugs live in `~/ons-instance` (a separate private repo), not in this one. The launchd jobs set
+`ONS_INSTANCE_DIR` to it. Without it the API falls back to product defaults: no site domains in CORS and no
+followed teams, so check that folder first if either disappears. To run dbt by hand, `export ONS_ROOT=~/life-os-2026`.
 
 A failed build (step 2) can leave `web/.next` half written. If it did, restore the copy from step 1 (see Roll back) before restarting anything.
 

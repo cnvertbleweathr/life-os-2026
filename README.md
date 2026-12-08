@@ -281,6 +281,21 @@ cp .env.example .env
 
 ---
 
+## The instance folder
+
+ONS reads one owner's settings from an **instance folder** outside this repo (`ONS_INSTANCE_DIR`, default
+`~/ons-instance`). Without one, ONS runs on product defaults.
+
+```
+ons-instance/
+  instance.yaml          # site_name, site_domains (CORS), github_url, timezone, teams, plugs, ai_provider
+  plugs/<name>/plug.yaml # private plugs: API router, pages + nav entries, sync steps, dbt models, brief context
+```
+
+`scripts/link_instance.py` copies enabled plugs' pages and dbt models into gitignored places. It runs before
+`npm run build`/`next dev`, in `scripts/dev.sh`, and in the daily sync before dbt. `/api/health` reports plugs
+that failed to load. Design: `docs/superpowers/specs/2026-12-07-ons-product-split-design.md`.
+
 ## Operations & Monitoring
 
 The Mac mini is the single host for the warehouse, API, UI and tunnel, so it has to come back on its own and say so when it doesn't. Full procedure: [`docs/MACMINI_RUNBOOK.md`](./docs/MACMINI_RUNBOOK.md).
