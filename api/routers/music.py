@@ -14,6 +14,7 @@ import pandas as pd
 from fastapi import APIRouter, Request
 
 from api.deps import get_db, query, query_one
+from api.instance import load_instance
 
 router          = APIRouter()
 ROOT            = Path(__file__).resolve().parents[2]
@@ -126,7 +127,7 @@ async def by_month():
 
 AOTD_CACHE    = ROOT / "data" / "music" / "artist_of_day"
 MY_ARTISTS    = ROOT / "data" / "spotify" / "processed" / "my_artists.json"
-UA            = {"User-Agent": "ONS-personal-dashboard/1.0 (github.com/cnvertbleweathr/life-os-2026)"}
+UA            = {"User-Agent": f"ONS/1.0 (+{load_instance().github_url})"}
 
 # Wikipedia descriptions are short and consistent ("American rock band"),
 # so this is how we confirm a Wikipedia hit is actually the artist.

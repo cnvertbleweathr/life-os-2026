@@ -1,7 +1,7 @@
 """
 api/auth.py — guard for personal endpoints (writes, check-in notes, inbox).
 
-narcisystem.com is public through Cloudflare Tunnel, so anything the API
+The public site is published through Cloudflare Tunnel, so anything the API
 serves is reachable by anyone. Read-only dashboards were already public by
 choice; endpoints that write, or that return free-text personal notes, are not.
 

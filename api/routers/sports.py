@@ -53,7 +53,7 @@ async def ticker(headlines: int = 8, news: int = 8):
     Everything the site-wide top ticker scrolls, in one request:
       games     — my teams: live now, later today, finals from the last ~30h,
                   then each other team's next game within a week
-      team_news — ESPN news for MY_TEAMS from the last 72h, max 2 per team
+      team_news — ESPN news for the followed teams (instance.yaml) from the last 72h, max 2 per team
       headlines — top US headlines via NewsAPI (empty without NEWS_API_KEY)
 
     The frontend polls every minute while anything is live, every 5 otherwise.
@@ -125,7 +125,7 @@ async def _top_headlines(client: httpx.AsyncClient, limit: int) -> tuple[list[di
 
 @router.get("/team-news")
 async def team_news(team: str | None = None, limit: int = 20):
-    """ESPN news for MY_TEAMS, merged and newest first. ?team= filters to one team."""
+    """ESPN news for the followed teams (instance.yaml), merged and newest first. ?team= filters to one team."""
     async with httpx.AsyncClient() as client:
         ids, id_errors = await espn.resolve_team_ids(client)
         if team:

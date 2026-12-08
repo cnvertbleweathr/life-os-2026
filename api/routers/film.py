@@ -1,7 +1,7 @@
 """
 /api/film — watches, the GIF library, and the scene catalog's review queue.
 
-Public (`public` router; narcisystem.com is public, see api/auth.py):
+Public (`public` router; the site is public, see api/auth.py):
   GET   /api/film/watches                 every watch from mart_film_watches, newest first
   GET   /api/film/library                 rendered films this requester may see, plus queue counts
   GET   /api/film/scene                   the film for the page's title scene (the latest watch)
