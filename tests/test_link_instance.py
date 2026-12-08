@@ -158,3 +158,21 @@ def test_strict_reports_a_broken_plug(tmp_path, monkeypatch):
     proc = subprocess.run([sys.executable, str(ROOT / "scripts/link_instance.py"), "--root", str(root), "--strict"],
                           capture_output=True, text=True)
     assert proc.returncode == 1
+
+
+def test_linking_plugs_leaves_the_checkout_clean(tmp_path):
+    """Production deploys with `git pull --ff-only`, so linking must never modify a tracked file."""
+    root = _root(tmp_path)
+    shutil.copy2(ROOT / ".gitignore", root / ".gitignore")
+    routes_ignore = APP / ".gitignore"
+    if subprocess.run(["git", "ls-files", "--error-unmatch", str(routes_ignore)], cwd=ROOT,
+                      capture_output=True).returncode == 0:
+        shutil.copy2(ROOT / routes_ignore, root / routes_ignore)   # tracked in the repo: track it here too
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run(git + ["init", "-q"], cwd=root, check=True)
+    subprocess.run(git + ["add", "-A"], cwd=root, check=True)
+    subprocess.run(git + ["commit", "-qm", "base"], cwd=root, check=True)
+    _link(root, _inst())
+    assert (root / APP / "hello" / "page.tsx").exists()
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout
+    assert status == "", status

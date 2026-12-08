@@ -186,7 +186,9 @@ data/progeny/
 checkin/priorities.md
 .superpowers/
 
-# Instance plugs mirrored by scripts/link_instance.py (routes: web/app/(app)/.gitignore)
+# Instance plugs mirrored by scripts/link_instance.py. Copied routes are listed in web/app/(app)/.gitignore,
+# which the script writes; it is ignored itself (git still honours it), so linking never dirties the checkout.
+web/app/(app)/.gitignore
 dbt/models/plugs/
 dbt/seeds/plugs/
 dbt/macros/plugs/
