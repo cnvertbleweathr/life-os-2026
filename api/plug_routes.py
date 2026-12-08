@@ -18,6 +18,10 @@ def mount_plugs(app: FastAPI, plugs: list[Plug], owner_only: list) -> list[PlugP
         if plug.router is None:
             continue
         module_name = f"ons_plug_{plug.name}"
+        # The plug's own packages (a folder beside plug.yaml) import from its folder. Appended, so engine packages
+        # (api, pipelines…) always win a name clash.
+        if str(plug.path) not in sys.path:
+            sys.path.append(str(plug.path))
         try:
             spec = importlib.util.spec_from_file_location(module_name, plug.router)
             if spec is None or spec.loader is None:

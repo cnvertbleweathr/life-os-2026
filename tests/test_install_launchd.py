@@ -41,10 +41,8 @@ def test_rendered_owner_plists_match_installed(template):
     if not installed.exists():
         pytest.skip(f"{installed.name} is not installed here")
     rendered = plistlib.loads(render(template.read_text(), **OWNER).encode())
-    env = rendered["EnvironmentVariables"]
-    assert env.pop("ONS_INSTANCE_DIR") == str(OWNER["instance"])
-    if not env:
-        del rendered["EnvironmentVariables"]
+    assert rendered["EnvironmentVariables"]["ONS_INSTANCE_DIR"] == str(OWNER["instance"])
+    # Since the phase 1 deploy (2026-12-07) the installed jobs are rendered from these templates.
     assert rendered == plistlib.loads(installed.read_bytes())
 
 

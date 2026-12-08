@@ -37,7 +37,7 @@ test("unknown icon and new section", () => {
 test("core nav is today's menu, in order", () => {
   assert.deepEqual(labels(CORE_NAV), [
     "#Today", "/week", "/habits", "/checkin", "/capture", "/secretary",
-    "#Track", "/goals", "/fitness", "/reading", "/film", "/progeny",
+    "#Track", "/goals", "/fitness", "/reading", "/film",
     "#Degenerates Corner", "/cfb", "/nba", "/nhl",
     "#Play", "/music", "/kglw", "/sports",
   ]);

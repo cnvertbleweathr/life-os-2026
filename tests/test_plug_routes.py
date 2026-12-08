@@ -68,3 +68,8 @@ def test_my_teams_come_from_instance(monkeypatch):
     from api.espn import my_teams
     assert my_teams()[0].league == "nba"
     assert my_teams()[0].name == "Orlando Magic"
+
+
+def test_plug_router_imports_its_own_package(monkeypatch, tmp_path):
+    client = TestClient(_app(monkeypatch, tmp_path, FIXTURE))
+    assert client.get("/api/hello/greeting").json() == {"greeting": "hi"}

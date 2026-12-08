@@ -3,6 +3,7 @@ production API (launchctl). Step lives in scripts/step_runner.py, and the real s
 from __future__ import annotations
 
 import ast
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -49,7 +50,7 @@ def test_outputs_go_last():
 def test_plug_step_runs_in_plug_folder():
     step = [s for s in merge_plug_steps(CORE, _hello("after_dbt"), []) if s.name == "hello_step"][0]
     assert step.cwd == FIXTURE / "plugs" / "hello"
-    assert step.env["PYTHONPATH"] == str(ROOT)
+    assert step.env["PYTHONPATH"].split(os.pathsep) == [str(ROOT), str(FIXTURE / "plugs" / "hello")]
     assert step.env["ONS_ROOT"] == str(ROOT)
     assert "plug:hello" in step.tags and "plug" in step.tags
 
@@ -66,7 +67,7 @@ def test_no_plugs_changes_nothing():
     assert merge_plug_steps(CORE, [], []) == CORE
 
 
-TODAY = ['strava', 'hardcover', 'habits', 'checkin', 'capture_inbox', 'progeny', 'calendar_export', 'calendar_metrics',
+TODAY = ['strava', 'hardcover', 'habits', 'checkin', 'capture_inbox', 'calendar_export', 'calendar_metrics',
          'aeg_events', 'ticketmaster', 'shows_metrics', 'spotify_ingest', 'spotify_metrics', 'spotify_daily10',
          'spotify_daily10_cover', 'fetch_wod', 'track_lines', 'track_news_signals', 'cfbd_pipeline',
          'cfbd_extended_pipeline', 'mart_cfb_live_strength', 'espn_odds_nba_nhl', 'nba_stats_pipeline',
