@@ -3,6 +3,7 @@ production API (launchctl). Step lives in scripts/step_runner.py, and the real s
 from __future__ import annotations
 
 import ast
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -49,7 +50,7 @@ def test_outputs_go_last():
 def test_plug_step_runs_in_plug_folder():
     step = [s for s in merge_plug_steps(CORE, _hello("after_dbt"), []) if s.name == "hello_step"][0]
     assert step.cwd == FIXTURE / "plugs" / "hello"
-    assert step.env["PYTHONPATH"] == str(ROOT)
+    assert step.env["PYTHONPATH"].split(os.pathsep) == [str(ROOT), str(FIXTURE / "plugs" / "hello")]
     assert step.env["ONS_ROOT"] == str(ROOT)
     assert "plug:hello" in step.tags and "plug" in step.tags
 

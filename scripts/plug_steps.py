@@ -9,6 +9,7 @@ prints why and exits 1, so it shows as a failure in health.txt instead of vanish
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -31,7 +32,8 @@ def _to_step(plug: Plug, spec) -> Step:
         run_on_days=list(spec.run_on_days) if spec.run_on_days else None,
         timeout_s=spec.timeout_s,
         cwd=plug.path,
-        env={"ONS_ROOT": str(ROOT), "PYTHONPATH": str(ROOT)},
+        # Engine packages first (api, pipelines…) so they win any name clash; then the plug's own packages.
+        env={"ONS_ROOT": str(ROOT), "PYTHONPATH": os.pathsep.join([str(ROOT), str(plug.path)])},
     )
 
 
