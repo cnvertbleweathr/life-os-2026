@@ -129,3 +129,32 @@ def test_brief_ctx_macro_is_empty_without_plugs(tmp_path):
     root = _root(tmp_path)
     link(root, DEFAULT, [])
     assert "return([])" in (root / "dbt/macros/plugs/brief_ctx_plug_models.sql").read_text()
+
+
+def _broken_instance(tmp_path: Path) -> Path:
+    inst = tmp_path / "inst"
+    shutil.copytree(FIXTURE, inst)
+    (inst / "instance.yaml").write_text("plugs: [hello, broken]\n")
+    (inst / "plugs/broken").mkdir()
+    (inst / "plugs/broken/plug.yaml").write_text("name: [unclosed")
+    return inst
+
+
+def test_broken_plug_does_not_fail_a_build(tmp_path, monkeypatch):
+    """npm's prebuild runs this: one broken plug must not block deploying the site."""
+    root = _root(tmp_path)
+    monkeypatch.setenv("ONS_INSTANCE_DIR", str(_broken_instance(tmp_path)))
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts/link_instance.py"), "--root", str(root)],
+                          capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "plug broken skipped" in proc.stdout
+    assert (root / APP / "hello" / "page.tsx").exists()
+
+
+def test_strict_reports_a_broken_plug(tmp_path, monkeypatch):
+    """The daily sync runs --strict, so a broken plug shows as a failed step in health.txt."""
+    root = _root(tmp_path)
+    monkeypatch.setenv("ONS_INSTANCE_DIR", str(_broken_instance(tmp_path)))
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts/link_instance.py"), "--root", str(root), "--strict"],
+                          capture_output=True, text=True)
+    assert proc.returncode == 1

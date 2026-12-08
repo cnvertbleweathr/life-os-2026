@@ -701,7 +701,7 @@ def build_steps(year: int) -> List[Step]:
         # builds the current plugs' models. Plug ingest steps run just before this one.
         Step(
             name="link_instance",
-            cmd=["python3", "scripts/link_instance.py"],
+            cmd=["python3", "scripts/link_instance.py", "--strict"],
             tags=["dbt"],
         ),
         Step(

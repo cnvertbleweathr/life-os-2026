@@ -13,7 +13,8 @@ script owns only folders it marked; a plug page that would replace a core route 
 that are no longer enabled are removed, so the site never serves a page whose API is gone.
 
 Run before `npm run build`/`next dev` (web/package.json → scripts/link-instance.sh) and before dbt in the
-daily sync. `--check` reports what would change and exits 1 if anything would, writing nothing.
+daily sync (with --strict, so a broken plug shows as a failed step). `--check` reports what would
+change and exits 1 if anything would, writing nothing.
 """
 from __future__ import annotations
 
@@ -177,6 +178,8 @@ def check(root: Path, inst: Instance, plugs: list[Plug]) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="report only; exit 1 if anything would change")
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 1 when a plug is broken or refused (the daily sync; builds stay unblocked)")
     ap.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = ap.parse_args()
 
@@ -193,7 +196,7 @@ def main() -> int:
     print(f"link_instance ({where}): mirrored {report.mirrored or 'none'}, removed {report.removed or 'none'}")
     for page in report.refused:
         print(f"refused: plug page {page!r} would replace a core route in {APP}")
-    return 1 if report.refused or problems else 0
+    return 1 if args.strict and (report.refused or problems) else 0
 
 
 if __name__ == "__main__":
