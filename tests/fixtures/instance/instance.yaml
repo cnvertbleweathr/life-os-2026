@@ -1,0 +1,9 @@
+# A test instance: tests point ONS_INSTANCE_DIR here.
+site_name: Test ONS
+site_domains: [https://example.test]
+github_url: https://github.com/example/ons
+timezone: America/New_York
+teams:
+  - {league: nba, name: Orlando Magic}
+plugs: [hello]
+ai_provider: claude
