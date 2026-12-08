@@ -17,7 +17,8 @@ export function PixelScene({
   temp,
   data,
 }: {
-  scene: "cfb" | "week" | "fitness" | "reading" | "music" | "kglw" | "sports" | "film" | "loop" | "progeny" | "secretary";
+  /** A core scene ("week", "fitness"…) or one a plug registered with registerScene. */
+  scene: string;
   /** What the scene shows, for screen readers. */
   label: string;
   /** CFB: the season record for the scoreboard, e.g. "17-11". */

@@ -862,11 +862,24 @@ const secretary = {
 };
 
 const SCENES = { cfb, week, fitness, reading, music, kglw, sports, film, loop, progeny, secretary };
+const CORE = new Set(Object.keys(SCENES));
+
+/** Add a scene (a plug's page registers its own before rendering <PixelScene scene="name">). Core names are fixed. */
+export function registerScene(name, scene) {
+  if (CORE.has(name)) throw new Error(`pixel scene ${name} is a core scene and can't be replaced`);
+  SCENES[name] = scene;
+}
+export function hasScene(name) { return Object.prototype.hasOwnProperty.call(SCENES, name); }
+
+// The drawing kit plug scenes build from (same helpers the core scenes use).
+export { H, px, rnd, tiles, toGrid, drawSprite, text, TREE, CLOUD, PETS };
 
 function mount(el) {
   if (!el.querySelector('canvas')) return () => {};
+  const scene = hasScene(el.dataset.scene) ? SCENES[el.dataset.scene] : null;
+  if (!scene) return () => {};   // an unknown name (e.g. a plug that isn't enabled): draw nothing
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const canvas = el.querySelector('canvas'), ctx = canvas.getContext('2d'), scene = SCENES[el.dataset.scene];
+  const canvas = el.querySelector('canvas'), ctx = canvas.getContext('2d');
   let dead = false, W = 96, P = palette(), clock = scene.still * scene.ms, prev = 0, raf = 0, last = -1, visible = true, paused = false;
   try { paused = localStorage.getItem(KEY) === '1'; } catch (e) {}
   const draw = force => { const n = Math.floor(clock / scene.ms); if (!force && n === last) return; last = n; ctx.clearRect(0, 0, W, H); scene.draw(ctx, W, n, P, el.dataset); };
