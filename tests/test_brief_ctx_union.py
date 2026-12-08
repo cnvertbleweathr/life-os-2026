@@ -50,3 +50,13 @@ def test_plug_context_rows_reach_the_brief(tmp_path):
     with duckdb.connect(str(db), read_only=True) as con:
         rows = con.execute("select ref from main_marts.brief_context_7d where domain = 'hello'").fetchall()
     assert rows == [("hello:1",)]
+
+
+@pytest.mark.skipif(not Path(DBT).exists(), reason="needs dbt")
+def test_dbt_parses_before_link_instance_has_run(tmp_path):
+    """A fresh checkout (or a dbt step that runs before link_instance) has no dbt/macros/plugs/."""
+    shutil.copytree(ROOT / "dbt", tmp_path / "dbt", ignore=shutil.ignore_patterns("target", "logs", "plugs"))
+    assert not (tmp_path / "dbt/macros/plugs").exists()
+    proc = subprocess.run([DBT, "parse", "--profiles-dir", "profiles", "--project-dir", "."], cwd=tmp_path / "dbt",
+                          capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
+    assert proc.returncode == 0, proc.stdout[-2000:]
