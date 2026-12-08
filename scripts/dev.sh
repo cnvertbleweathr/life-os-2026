@@ -18,6 +18,8 @@ mkdir -p .dev-data/warehouse
 cp data/warehouse/ons.duckdb .dev-data/warehouse/ons.duckdb
 echo "Copied the warehouse to .dev-data/warehouse/ (reads only; refresh by restarting)."
 
+scripts/link-instance.sh   # plug pages and models from the instance folder
+
 export ONS_DEV=1
 .venv/bin/uvicorn api.main:app --port 8001 --reload &
 API_PID=$!

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "../scripts/link-instance.sh",
     "dev": "next dev",
+    "prebuild": "../scripts/link-instance.sh",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
